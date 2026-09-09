@@ -1,0 +1,130 @@
+---
+import MaskingTape from '../decorative/MaskingTape.astro';
+import SectionBadge from '../ui/SectionBadge.astro';
+import Button from '../ui/Button.astro';
+
+const programs = [
+  {
+    id: 1,
+    title: 'صفحة جديدة في التربية',
+    tag: 'البرنامج المميز',
+    tagColor: 'bg-[#D0D3C8] text-[#3E4937]',
+    description: 'برنامج تربوي عملي مكثف يساعدكِ على فهم سلوك طفلكِ بعمق وبناء علاقة يومية أكثر وعياً وهدوءاً وتفاهماً دون استنزاف طاقتكِ.',
+    duration: '4 أسابيع تفاعلية',
+    format: 'لقاءات تدريبية + تطبيقات عملية',
+    status: 'التسجيل مفتوح حالياً',
+    statusColor: 'text-[#5B6852] font-bold',
+    isUpcoming: false,
+    ctaText: 'تفاصيل البرنامج والتسجيل',
+    href: '/contact?subject=برنامج_صفحة_جديدة_في_التربية',
+  },
+  {
+    id: 2,
+    title: 'إدارة مشاعر الغضب والانفعال',
+    tag: 'ورشة عمل قادمة',
+    tagColor: 'bg-[#EBE5E0] text-[#553E35]',
+    description: 'دورة تطبيقية تركز على آليات تهدئة الذات للأمهات قبل الانفعال، وكيفية تعليم الطفل مهارة تنظيم مشاعره عند الغضب.',
+    duration: 'جلسات تدريبية مركزة',
+    format: 'ورشة مباشرة أونلاين',
+    status: 'يُعلن عن موعدها قريباً',
+    statusColor: 'text-[#715E4C]',
+    isUpcoming: true,
+    ctaText: 'سجلي اهتمامكِ للمقاعد الأولى',
+    href: '/contact?subject=ورشة_إدارة_الغضب',
+  },
+  {
+    id: 3,
+    title: 'الروتين والحدود الذكية في المنزل',
+    tag: 'قريباً',
+    tagColor: 'bg-[#FAF9F6] text-[#715E4C] border border-[#DFDBD2]',
+    description: 'كيف تصنعين روتين يومي متزن بدون صراخ؟ أدوات وجداول عملية تضع أسس واضحة للنوم، الشاشات، والواجبات المدرسية.',
+    duration: 'أدوات ونماذج تطبيقية',
+    format: 'حقيبة تدريبية مسجلة',
+    status: 'قيد التحضير والإعداد',
+    statusColor: 'text-[#715E4C]',
+    isUpcoming: true,
+    ctaText: 'انضمي لقائمة الانتظار',
+    href: '/contact?subject=برنامج_الروتين_والحدود',
+  },
+];
+---
+
+<section id="programs" class="py-20 sm:py-24 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+      <SectionBadge text="تعلّم وتطوير" color="sage" />
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+        برامجنا ودوراتنا
+      </h2>
+      <p class="text-sm sm:text-base text-[#5A4537]">
+        رحلات تعليمية مدروسة وخطوات تطبيقية مصممة خصيصاً لمرافقة الأمهات نحو تربية أكثر وعياً وسلاماً.
+      </p>
+    </div>
+
+    <!-- Programs Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {programs.map((prog, idx) => {
+        const tapeVariants = ['sage', 'cream', 'taupe'] as const;
+        return (
+          <div
+            class:list={[
+              'relative bg-[#FAF9F6] p-7 sm:p-8 rounded-[4px] border shadow-paper flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-paper-pinned',
+              prog.isUpcoming ? 'border-[#DFDBD2] opacity-95' : 'border-[#BAC1AF] ring-1 ring-[#D0D3C8]/70'
+            ]}
+          >
+            <!-- Masking Tape -->
+            <MaskingTape position="top-center" variant={tapeVariants[idx]} width="w-24" />
+
+            <div>
+              <!-- Tag & Status -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class:list={['px-2.5 py-1 text-xs rounded-xs font-bold', prog.tagColor]}>
+                  {prog.tag}
+                </span>
+                <span class:list={['text-xs', prog.statusColor]}>
+                  {prog.status}
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-xl font-bold text-[#36271D] mb-3">
+                {prog.title}
+              </h3>
+
+              <!-- Description -->
+              <p class="text-sm text-[#4E3F31] leading-relaxed mb-6">
+                {prog.description}
+              </p>
+
+              <!-- Program Details Meta Note -->
+              <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] space-y-1.5 text-xs text-[#513D30] mb-6">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-[#755C4B]">المدة:</span>
+                  <span>{prog.duration}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-[#755C4B]">النمط:</span>
+                  <span>{prog.format}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="pt-4 border-t border-[#DFDBD2]">
+              <Button
+                href={prog.href}
+                variant={prog.isUpcoming ? 'secondary' : 'primary'}
+                class="w-full text-center"
+              >
+                <span>{prog.ctaText}</span>
+              </Button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+  </div>
+</section>

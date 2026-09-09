@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#755C4B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- Background Rounded Paper Card -->
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="#EDECE8" stroke="#D0D3C8" stroke-width="2" filter="url(#softShadow)"/>
+  
+  <!-- Subtle masking tape on top -->
+  <rect x="22" y="3" width="20" height="7" rx="1" fill="#BEAB98" opacity="0.85" transform="rotate(-3 32 6.5)"/>
+  
+  <!-- Plant / Botanical Stem in Sage -->
+  <path d="M 24 45 C 27 34 33 26 42 19" fill="none" stroke="#5B6852" stroke-width="2" stroke-linecap="round"/>
+  <!-- Leaves -->
+  <path d="M 30 38 C 24 35 24 29 29 27 C 31 31 30 35 30 38 Z" fill="#D0D3C8" stroke="#5B6852" stroke-width="1.2"/>
+  <path d="M 35 31 C 41 28 41 22 36 21 C 34 25 34 29 35 31 Z" fill="#BEAB98" stroke="#755C4B" stroke-width="1.2"/>
+  <path d="M 39 23 C 35 18 39 14 43 15 C 44 19 42 22 39 23 Z" fill="#D0D3C8" stroke="#5B6852" stroke-width="1.2"/>
+
+  <!-- Arabic Calligraphic Initial or Warm Heart/Dot Motif -->
+  <circle cx="25" cy="22" r="3" fill="#755C4B"/>
+</svg>

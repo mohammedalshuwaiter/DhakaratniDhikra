@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import WhatDoYouNeed from '../components/sections/WhatDoYouNeed.astro';
+import AboutPreview from '../components/sections/AboutPreview.astro';
+import SpecialistSection from '../components/sections/SpecialistSection.astro';
+import ServicesPreview from '../components/sections/ServicesPreview.astro';
+import BlogPreview from '../components/sections/BlogPreview.astro';
+import ProgramsPreview from '../components/sections/ProgramsPreview.astro';
+import BookingSection from '../components/sections/BookingSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`${siteConfig.name} | ${siteConfig.tagline}`}
+  description={siteConfig.description}
+>
+  <!-- 1. Hero Section -->
+  <Hero />
+
+  <!-- 2. What Do You Need Today? (UX Driven) -->
+  <WhatDoYouNeed />
+
+  <!-- 3. About Section (Story & Values) -->
+  <AboutPreview />
+
+  <!-- 4. Specialist Section (Bio & Philosophy) -->
+  <SpecialistSection />
+
+  <!-- 5. Services Section (What We Offer) -->
+  <ServicesPreview />
+
+  <!-- 6. Blog & Content (Dose of Awareness) -->
+  <BlogPreview />
+
+  <!-- 7. Programs & Workshops -->
+  <ProgramsPreview />
+
+  <!-- 8. Booking & Google Calendar Schedule -->
+  <BookingSection />
+
+  <!-- 9. Contact Channels -->
+  <ContactSection />
+</BaseLayout>

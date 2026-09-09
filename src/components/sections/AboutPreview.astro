@@ -1,0 +1,95 @@
+---
+import Button from '../ui/Button.astro';
+import MaskingTape from '../decorative/MaskingTape.astro';
+import SectionBadge from '../ui/SectionBadge.astro';
+import BotanicalDeco from '../decorative/BotanicalDeco.astro';
+---
+
+<section id="about-preview" class="py-20 sm:py-24 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Right Column: Visual Paper Art / Mothers Community -->
+      <div class="lg:col-span-5 relative order-2 lg:order-1 flex justify-center">
+        <div class="relative w-full max-w-md">
+          
+          <!-- Background paper backing -->
+          <div class="absolute -top-3 -left-3 w-full h-full bg-[#EBE5E0] rounded border border-[#D5C6BD] -rotate-2" aria-hidden="true"></div>
+          
+          <!-- Main Polaroid / Framed Card -->
+          <div class="relative bg-[#FAF9F6] p-3.5 sm:p-4 rounded border border-[#BEAB98]/60 shadow-paper rotate-1">
+            <MaskingTape position="top-center" variant="taupe" width="w-28" />
+
+            <div class="overflow-hidden rounded-xs border border-[#DFDBD2]">
+              <img
+                src="/images/community-art.jpg"
+                alt="أمهات في جلسة حوارية تربوية داعمة ودافئة"
+                width="600"
+                height="450"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Hand-written style note at bottom -->
+            <div class="pt-3 text-center">
+              <p class="text-sm font-hand font-bold text-[#513D30]">
+                "حين تجتمع الأمهات بوعي، تزهر البيوت بالسلام والسكينة."
+              </p>
+            </div>
+          </div>
+
+          <!-- Botanical Deco Element -->
+          <div class="absolute -top-6 -right-6 pointer-events-none z-20">
+            <BotanicalDeco variant="leaves" class="w-16 h-16 text-[#5B6852]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Column: Manifesto & Story -->
+      <div class="lg:col-span-7 space-y-6 order-1 lg:order-2">
+        
+        <SectionBadge text="رسالتنا وهويتنا" color="sage" />
+
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+          من نحن؟
+        </h2>
+
+        <!-- Taped Paper Manifesto Card -->
+        <div class="relative bg-[#FAF9F6] p-7 sm:p-8 rounded-[4px] border border-[#BEAB98]/50 shadow-paper-sm">
+          <MaskingTape position="corner-right" variant="cream" width="w-20" />
+          
+          <div class="space-y-4 text-base sm:text-lg text-[#4E3F31] leading-relaxed">
+            <p>
+              نحن نؤمن أن كل لحظة عابرة ممكن أن تكون درساً، وكل تحدٍ نمر به مع أطفالنا أو مع أنفسنا هو فرصة حقيقية للنمو والحب.
+            </p>
+            <p>
+              نحن هنا لنأخذ بيدكِ خطوة بخطوة ونذكركِ دائماً: <strong>أنكِ لستِ وحدكِ</strong> في هذه الرحلة.
+            </p>
+            <p>
+              نمد لكِ يد الدعم بحب ودفء، علم ووعي.
+            </p>
+            <p class="text-[#755C4B] font-semibold border-r-2 border-[#755C4B] pr-3 my-2">
+              «ذكرتني ذكرى» ليست مجرد منصة، هي مساحتكِ الآمنة بدون أحكام، فيها فهم، دعم، وكلمة تطمئنكِ.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center gap-4">
+          <Button href="/about" variant="primary">
+            <span>تعرفي إلى ذكرى</span>
+            <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </Button>
+
+          <Button href="/services" variant="secondary">
+            <span>استكشفي خدماتنا</span>
+          </Button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>

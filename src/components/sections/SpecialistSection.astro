@@ -1,0 +1,106 @@
+---
+import Button from '../ui/Button.astro';
+import MaskingTape from '../decorative/MaskingTape.astro';
+import SectionBadge from '../ui/SectionBadge.astro';
+import BotanicalDeco from '../decorative/BotanicalDeco.astro';
+import { siteConfig } from '../../config/site';
+---
+
+<section id="specialist" class="py-20 sm:py-24 bg-[#E8E5DF]/60 border-y border-[#BEAB98]/30 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Editorial Specialist Feature Card -->
+    <div class="relative bg-[#FAF9F6] rounded-md border border-[#BEAB98]/60 shadow-paper p-8 sm:p-12 lg:p-14 overflow-hidden">
+      
+      <!-- Masking Tape Accents -->
+      <MaskingTape position="top-center" variant="cream" width="w-36" />
+      <MaskingTape position="corner-left" variant="sage" width="w-24" />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Right Column: Editorial Bio & Message (7 cols) -->
+        <div class="lg:col-span-8 space-y-5">
+          <SectionBadge text="الأخصائية التربوية" color="brown" />
+
+          <div class="space-y-1">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+              تعرّفي إلى {siteConfig.specialistName}
+            </h2>
+            <p class="text-base sm:text-lg font-medium text-[#755C4B]">
+              {siteConfig.specialistRole}
+            </p>
+          </div>
+
+          <!-- Professional Bio Statement -->
+          <div class="space-y-3.5 text-base sm:text-lg text-[#4E3F31] leading-relaxed">
+            <p>
+              أخصائية تربوية متخصصة في الإرشاد الأسري والتربية الواعية، كرّست جهودها لمرافقة الأمهات وأولياء الأمور في فهم سلوك الأبناء وتجاوز تحديات التربية اليومية بمنهج يجمع بين العلم الحديث والدفء الإنساني.
+            </p>
+            <p>
+              تؤمن أ. ذكرى بأن كل سلوك يصدر عن الطفل هو لغة تحاول إيصال حاجة نفسية عميقة، وأن دورنا كآباء وأمهات ليس قمع هذا السلوك، بل الاستماع إليه وفك شفرته بمحبة وتفهم.
+            </p>
+          </div>
+
+          <!-- Core Pillars / Values -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-center">
+              <span class="block text-xs text-[#7A5B50] font-bold mb-1">المنهج</span>
+              <span class="text-sm font-semibold text-[#36271D]">التربية بالحب والوعي</span>
+            </div>
+            <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-center">
+              <span class="block text-xs text-[#7A5B50] font-bold mb-1">المساحة</span>
+              <span class="text-sm font-semibold text-[#36271D]">استماع سري دون أحكام</span>
+            </div>
+            <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-center">
+              <span class="block text-xs text-[#7A5B50] font-bold mb-1">الهدف</span>
+              <span class="text-sm font-semibold text-[#36271D]">أسرة هادئة متماسكة</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <Button href="/about" variant="primary">
+              <span>المزيد عن أ. ذكرى</span>
+              <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </Button>
+
+            <Button href="#booking" variant="secondary">
+              <span>احجزي استشارة خاصة</span>
+            </Button>
+          </div>
+        </div>
+
+        <!-- Left Column: Dignified Editorial Monogram & Seal (4 cols) -->
+        <!-- Dignified editorial design replacing any photo container as requested -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative w-full max-w-xs bg-[#F0EFEB] p-6 rounded border-2 border-dashed border-[#BEAB98] text-center space-y-4 shadow-sm">
+            <MaskingTape position="top-center" variant="taupe" width="w-20" />
+            
+            <!-- Monogram Seal -->
+            <div class="w-20 h-20 mx-auto rounded-full bg-[#EDECE8] border-2 border-[#755C4B] flex items-center justify-center shadow-inner">
+              <span class="font-hand text-3xl font-bold text-[#755C4B]">ذ.ع</span>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-bold text-[#36271D]">{siteConfig.specialistName}</h3>
+              <p class="text-xs text-[#715E4C] mt-0.5">{siteConfig.specialistRole}</p>
+            </div>
+
+            <div class="p-3 bg-[#FAF9F6] rounded border border-[#DFDBD2] text-xs text-[#513D30] font-hand font-bold leading-relaxed">
+              "وراء كل طفل مطمئن، أم واعية وجدت من يصغي لمخاوفها ويدعم خطاها."
+            </div>
+
+            <div class="flex justify-center pt-1">
+              <BotanicalDeco variant="olive" class="w-24 h-6 text-[#5B6852]" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

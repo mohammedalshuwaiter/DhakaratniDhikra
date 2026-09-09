@@ -1,0 +1,53 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'whatsapp' | 'outline' | 'text';
+  href?: string;
+  target?: string;
+  rel?: string;
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  [key: string]: any;
+}
+
+const {
+  variant = 'primary',
+  href,
+  target,
+  rel,
+  size = 'md',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const sizeStyles = {
+  sm: 'px-3.5 py-1.5 text-xs',
+  md: 'px-5 py-2.5 text-sm sm:text-base',
+  lg: 'px-7 py-3.5 text-base sm:text-lg',
+};
+
+const variantStyles = {
+  primary: 'bg-[#755C4B] hover:bg-[#5A4537] text-[#FAF9F6] border border-[#5A4537] shadow-[0_3px_10px_rgba(117,92,75,0.22)] active:translate-y-0',
+  secondary: 'bg-[#FAF9F6] hover:bg-[#EDECE8] text-[#513D30] border border-[#BEAB98] shadow-sm active:translate-y-0',
+  whatsapp: 'bg-[#4E6E4E] hover:bg-[#3E593E] text-white border border-[#395239] shadow-[0_3px_10px_rgba(78,110,78,0.25)] active:translate-y-0',
+  outline: 'bg-transparent hover:bg-[#FAF9F6]/60 text-[#755C4B] border border-[#755C4B]/60 shadow-none',
+  text: 'bg-transparent text-[#755C4B] hover:text-[#3E3026] underline-offset-4 hover:underline p-0 shadow-none',
+};
+
+const Component = href ? 'a' : 'button';
+---
+
+<Component
+  href={href}
+  target={target}
+  rel={target === '_blank' ? (rel || 'noopener noreferrer') : rel}
+  class:list={[
+    'inline-flex items-center justify-center gap-2.5 font-semibold rounded-[5px] transition-all duration-200 cursor-pointer select-none',
+    sizeStyles[size],
+    variantStyles[variant],
+    variant !== 'text' && 'hover:-translate-y-0.5',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Component>

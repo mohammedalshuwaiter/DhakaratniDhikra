@@ -1,0 +1,167 @@
+---
+import { siteConfig } from '../../config/site';
+import MaskingTape from '../decorative/MaskingTape.astro';
+import SectionBadge from '../ui/SectionBadge.astro';
+import Button from '../ui/Button.astro';
+---
+
+<section id="contact" class="py-20 sm:py-24 relative scroll-mt-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+      <SectionBadge text="قنوات التواصل" color="taupe" />
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+        تواصلي معنا
+      </h2>
+      <p class="text-base text-[#5A4537]">
+        لديكِ سؤال أو ترغبين في ترتيب استشارة خاصة أو ورشة عمل؟ يسعدنا دائماً استقبال رسالتكِ.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Right Column: Direct Channels Memo Pad (5 cols) -->
+      <div class="lg:col-span-5 relative bg-[#EDECE8] p-7 rounded-[4px] border border-[#BEAB98] shadow-paper">
+        <MaskingTape position="top-center" variant="sage" width="w-24" />
+
+        <h3 class="text-lg font-bold text-[#36271D] mb-4 pb-2 border-b border-[#BEAB98]/40">
+          معلومات التواصل المباشرة
+        </h3>
+
+        <div class="space-y-4 text-sm text-[#4E3F31]">
+          <!-- WhatsApp -->
+          <div class="p-3.5 bg-[#FAF9F6] rounded border border-[#DFDBD2]">
+            <span class="block text-xs text-[#7A5B50] font-bold mb-1">واتساب المباشر</span>
+            <a
+              href={siteConfig.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold text-[#3E4937] hover:text-[#5B6852] flex items-center justify-between text-base"
+            >
+              <span dir="ltr">{siteConfig.contact.whatsappNumber}</span>
+              <span class="text-xs bg-[#D0D3C8] text-[#3E4937] px-2 py-0.5 rounded-xs">محادثة فورية</span>
+            </a>
+          </div>
+
+          <!-- Email -->
+          <div class="p-3.5 bg-[#FAF9F6] rounded border border-[#DFDBD2]">
+            <span class="block text-xs text-[#7A5B50] font-bold mb-1">البريد الإلكتروني</span>
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              class="font-medium text-[#755C4B] hover:underline text-sm block"
+            >
+              {siteConfig.contact.email}
+            </a>
+          </div>
+
+          <!-- Social Channels Status -->
+          <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-xs text-[#715E4C] space-y-1">
+            <span class="font-bold text-[#36271D] block">منصات التواصل الاجتماعي:</span>
+            <p>انستغرام وفيسبوك قيد الإعداد والإطلاق قريباً بمحتوى مرئي ثري للأمهات.</p>
+          </div>
+        </div>
+
+        <!-- Handwritten Reminder Post-it -->
+        <div class="mt-6 p-4 bg-[#F8F7F4] rounded border-2 border-dashed border-[#BEAB98] text-xs font-hand text-[#513D30] font-bold leading-relaxed">
+          "لا تترددي في طرح أي تساؤل، كل تفصيل في رحلتكِ مع طفلكِ يستحق الاهتمام والمحبة."
+        </div>
+      </div>
+
+      <!-- Left Column: Friendly Inquiry Note (7 cols) -->
+      <div class="lg:col-span-7 relative bg-[#FAF9F6] p-7 sm:p-9 rounded-[4px] border border-[#BEAB98] shadow-paper">
+        <MaskingTape position="top-center" variant="cream" width="w-32" />
+
+        <h3 class="text-xl font-bold text-[#36271D] mb-2">
+          أرسلي رسالتكِ مباشرة
+        </h3>
+        <p class="text-xs sm:text-sm text-[#5A4537] mb-6">
+          يمكنكِ إرسال استفساركِ وسيتم الرد عليكِ في أقرب وقت بإذن الله.
+        </p>
+
+        <form id="contact-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs font-bold text-[#4E3F31] mb-1">الاسم الكريم</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="أ. ندى"
+                class="w-full px-3.5 py-2.5 bg-[#F0EFEB] border border-[#DFDBD2] rounded text-sm text-[#36271D] focus:bg-white focus:border-[#755C4B] focus:outline-none transition-colors"
+              />
+            </div>
+            <div>
+              <label for="phone" class="block text-xs font-bold text-[#4E3F31] mb-1">رقم الهاتف أو الواتساب</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+967..."
+                class="w-full px-3.5 py-2.5 bg-[#F0EFEB] border border-[#DFDBD2] rounded text-sm text-[#36271D] focus:bg-white focus:border-[#755C4B] focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="subject" class="block text-xs font-bold text-[#4E3F31] mb-1">نوع الاستفسار</label>
+            <select
+              id="subject"
+              name="subject"
+              class="w-full px-3.5 py-2.5 bg-[#F0EFEB] border border-[#DFDBD2] rounded text-sm text-[#36271D] focus:bg-white focus:border-[#755C4B] focus:outline-none transition-colors"
+            >
+              <option value="استشارة تربوية">استشارة تربوية خاصة</option>
+              <option value="برنامج تدريبي">الالتحاق ببرنامج تدريبي</option>
+              <option value="ورش عمل">ترتيب ورشة عمل أو محاضرة</option>
+              <option value="استفسار عام">استفسار عام</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-bold text-[#4E3F31] mb-1">رسالتكِ أو تساؤلكِ</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              placeholder="اكتبي ما يجول في خاطركِ هنا بكل راحة..."
+              class="w-full px-3.5 py-2.5 bg-[#F0EFEB] border border-[#DFDBD2] rounded text-sm text-[#36271D] focus:bg-white focus:border-[#755C4B] focus:outline-none transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-6 py-2.5 bg-[#755C4B] hover:bg-[#5A4537] text-white font-semibold rounded text-sm transition-all shadow-sm"
+            >
+              إرسال عبر واتساب مباشرة
+            </button>
+            <span class="text-xs text-[#7A5B50]">
+              سيتم فتح محادثة واتساب بالرسالة المكتوبة فوراً
+            </span>
+          </div>
+        </form>
+
+        <script>
+          const form = document.getElementById('contact-form') as HTMLFormElement;
+          if (form) {
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const name = (document.getElementById('name') as HTMLInputElement).value;
+              const subject = (document.getElementById('subject') as HTMLSelectElement).value;
+              const message = (document.getElementById('message') as HTMLTextAreaElement).value;
+              
+              const fullText = `السلام عليكم أ. ذكرى،\nأنا: ${name}\nبخصوص: ${subject}\nالرسالة:\n${message}`;
+              const encoded = encodeURIComponent(fullText);
+              window.open(`https://wa.me/967771268313?text=${encoded}`, '_blank');
+            });
+          }
+        </script>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

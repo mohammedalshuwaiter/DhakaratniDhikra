@@ -1,0 +1,42 @@
+---
+interface Props {
+  variant?: 'cream' | 'sage' | 'taupe';
+  position?: 'top-center' | 'corner-right' | 'corner-left' | 'custom';
+  rotate?: number;
+  width?: string;
+  class?: string;
+}
+
+const {
+  variant = 'cream',
+  position = 'top-center',
+  rotate = 0,
+  width = 'w-24',
+  class: className = '',
+} = Astro.props;
+
+const variantStyles = {
+  cream: 'bg-[#F2ECE1]/90 border-x-2 border-dashed border-[#BEAB98]/50 shadow-[0_1px_3px_rgba(78,63,49,0.12)]',
+  sage: 'bg-[#D6D9CD]/85 border-x-2 border-dashed border-[#A8AF9F]/60 shadow-[0_1px_3px_rgba(78,63,49,0.12)]',
+  taupe: 'bg-[#C9B9A8]/85 border-x-2 border-dashed border-[#9B8570]/60 shadow-[0_1px_3px_rgba(78,63,49,0.12)]',
+};
+
+const positionStyles = {
+  'top-center': '-top-3.5 left-1/2 -translate-x-1/2',
+  'corner-right': '-top-3 -right-3 rotate-12',
+  'corner-left': '-top-3 -left-3 -rotate-12',
+  'custom': '',
+};
+---
+
+<div
+  class:list={[
+    'absolute h-6 z-10 pointer-events-none backdrop-blur-[0.5px]',
+    variantStyles[variant],
+    positionStyles[position],
+    width,
+    className,
+  ]}
+  style={rotate ? `transform: rotate(${rotate}deg);` : undefined}
+  aria-hidden="true"
+></div>

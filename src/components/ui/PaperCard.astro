@@ -1,0 +1,60 @@
+---
+import MaskingTape from '../decorative/MaskingTape.astro';
+
+interface Props {
+  color?: 'offwhite' | 'sage' | 'taupe' | 'rose' | 'warm';
+  tape?: 'top-center' | 'corner-right' | 'corner-left' | 'none';
+  tapeVariant?: 'cream' | 'sage' | 'taupe';
+  rotate?: '-2' | '-1' | '0' | '1' | '2';
+  pattern?: 'none' | 'grid' | 'lines';
+  class?: string;
+  as?: string;
+}
+
+const {
+  color = 'offwhite',
+  tape = 'top-center',
+  tapeVariant = 'cream',
+  rotate = '0',
+  pattern = 'none',
+  class: className = '',
+  as: Component = 'div',
+} = Astro.props;
+
+const colorStyles = {
+  offwhite: 'bg-[#FAF9F6] text-[#443529] border-[#E2DDD5]',
+  sage: 'bg-[#D0D3C8] text-[#3E4937] border-[#BAC1AF]',
+  taupe: 'bg-[#BEAB98] text-[#3A2E24] border-[#AA9682]',
+  rose: 'bg-[#EBE5E0] text-[#553E35] border-[#D9CBC3]',
+  warm: 'bg-[#F0EFEB] text-[#443529] border-[#DFDBD2]',
+};
+
+const rotateStyles = {
+  '-2': '-rotate-2 hover:-rotate-1',
+  '-1': '-rotate-1 hover:rotate-0',
+  '0': 'rotate-0',
+  '1': 'rotate-1 hover:rotate-0',
+  '2': 'rotate-2 hover:rotate-1',
+};
+
+const patternStyles = {
+  none: '',
+  grid: 'pattern-grid',
+  lines: 'pattern-lines',
+};
+---
+
+<Component
+  class:list={[
+    'paper-card relative p-6 sm:p-7 border transition-all duration-300',
+    colorStyles[color],
+    rotateStyles[rotate],
+    patternStyles[pattern],
+    className,
+  ]}
+>
+  {tape !== 'none' && (
+    <MaskingTape position={tape} variant={tapeVariant} />
+  )}
+  <slot />
+</Component>

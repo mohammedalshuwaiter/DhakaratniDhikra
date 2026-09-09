@@ -1,0 +1,25 @@
+---
+interface Props {
+  text: string;
+  color?: 'sage' | 'taupe' | 'rose' | 'brown';
+  class?: string;
+}
+
+const { text, color = 'sage', class: className = '' } = Astro.props;
+
+const colorStyles = {
+  sage: 'bg-[#D0D3C8]/80 text-[#3E4937] border-[#A8AF9F]',
+  taupe: 'bg-[#BEAB98]/70 text-[#3A2E24] border-[#9B8570]',
+  rose: 'bg-[#EBE5E0] text-[#553E35] border-[#BDABA2]',
+  brown: 'bg-[#755C4B] text-[#FAF9F6] border-[#513D30]',
+};
+---
+
+<div class:list={[
+  'inline-flex items-center gap-2 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wide border rounded-sm shadow-sm select-none',
+  colorStyles[color],
+  className
+]}>
+  <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span>
+  <span>{text}</span>
+</div>

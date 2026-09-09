@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-paper-light: #F8F7F4;
+    --color-paper-bg: #EDECE8;
+    --color-paper-subtle: #F0EFEB;
+    --color-sage: #D0D3C8;
+    --color-sage-dark: #5B6852;
+    --color-taupe: #BEAB98;
+    --color-taupe-dark: #715E4C;
+    --color-rose: #EBE5E0;
+    --color-rose-dark: #7A5B50;
+    --color-brown: #755C4B;
+    --color-brown-dark: #3E3026;
+  }
+
+  html {
+    direction: rtl;
+    text-align: right;
+    scroll-behavior: smooth;
+    background-color: #EDECE8;
+    color: #443529;
+    font-family: 'Noto Sans Arabic', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #EDECE8;
+    background-image: 
+      radial-gradient(#755C4B 0.55px, transparent 0.55px),
+      radial-gradient(#BEAB98 0.45px, #EDECE8 0.45px);
+    background-size: 24px 24px, 12px 12px;
+    background-position: 0 0, 6px 6px;
+    background-blend-mode: multiply;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.75;
+  }
+
+  /* Accessible focus rings */
+  :focus-visible {
+    outline: 2px dashed #755C4B;
+    outline-offset: 3px;
+  }
+
+  /* Selection style */
+  ::selection {
+    background-color: #BEAB98;
+    color: #261B14;
+  }
+}
+
+@layer components {
+  /* Paper Collage Card Base */
+  .paper-card {
+    background-color: #F8F7F4;
+    border: 1px solid rgba(190, 171, 152, 0.35);
+    box-shadow: 0 6px 18px -2px rgba(117, 92, 75, 0.08), 0 2px 6px -1px rgba(117, 92, 75, 0.05);
+    border-radius: 6px;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .paper-card:hover {
+    box-shadow: 0 12px 28px -4px rgba(117, 92, 75, 0.12), 0 4px 10px -2px rgba(117, 92, 75, 0.06);
+  }
+
+  /* Post-it / Sticky Note */
+  .sticky-note {
+    box-shadow: 0 8px 20px -3px rgba(117, 92, 75, 0.12), 0 2px 6px -1px rgba(117, 92, 75, 0.08);
+    position: relative;
+    border-radius: 3px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .sticky-note:hover {
+    transform: translateY(-3px) rotate(0deg) !important;
+    box-shadow: 0 14px 28px -4px rgba(117, 92, 75, 0.16);
+  }
+
+  /* Masking Tape Elements */
+  .tape-strip {
+    position: absolute;
+    height: 28px;
+    background: rgba(240, 235, 224, 0.88);
+    backdrop-filter: blur(1px);
+    box-shadow: 0 1px 3px rgba(78, 63, 49, 0.15);
+    z-index: 10;
+    pointer-events: none;
+    border-left: 2px dashed rgba(190, 171, 152, 0.4);
+    border-right: 2px dashed rgba(190, 171, 152, 0.4);
+  }
+
+  .tape-top-center {
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 110px;
+  }
+
+  .tape-corner-right {
+    top: -12px;
+    right: 18px;
+    transform: rotate(12deg);
+    width: 80px;
+  }
+
+  .tape-corner-left {
+    top: -12px;
+    left: 18px;
+    transform: rotate(-10deg);
+    width: 80px;
+  }
+
+  /* Grid & Lined Notebook Textures */
+  .pattern-grid {
+    background-image: linear-gradient(rgba(190, 171, 152, 0.18) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(190, 171, 152, 0.18) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .pattern-lines {
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(190, 171, 152, 0.25) 28px
+    );
+  }
+
+  /* Torn Edge Effect */
+  .torn-edge-top {
+    position: relative;
+  }
+  .torn-edge-top::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-image: radial-gradient(circle at 10px 8px, transparent 8px, #F8F7F4 8.5px);
+    background-size: 16px 8px;
+    background-repeat: repeat-x;
+  }
+
+  /* Buttons & Micro-interactions */
+  .btn-primary {
+    background-color: #755C4B;
+    color: #FAF9F6;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(117, 92, 75, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    border: 1px solid #5A4537;
+  }
+
+  .btn-primary:hover {
+    background-color: #5A4537;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(117, 92, 75, 0.28);
+  }
+
+  .btn-secondary {
+    background-color: #EDECE8;
+    color: #513D30;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    border: 1.5px solid #BEAB98;
+    box-shadow: 0 2px 8px rgba(117, 92, 75, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #DFD7CE;
+    border-color: #755C4B;
+    transform: translateY(-2px);
+  }
+
+  .btn-whatsapp {
+    background-color: #537553;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(83, 117, 83, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #436043;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(83, 117, 83, 0.35);
+  }
+}

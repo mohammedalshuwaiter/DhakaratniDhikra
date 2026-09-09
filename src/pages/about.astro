@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MaskingTape from '../components/decorative/MaskingTape.astro';
+import SectionBadge from '../components/ui/SectionBadge.astro';
+import Button from '../components/ui/Button.astro';
+import BotanicalDeco from '../components/decorative/BotanicalDeco.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`من نحن | ${siteConfig.name}`}
+  description="تعرفي على قصة منصة ذكرتني ذكرى، رسالتنا، ومنهجنا في التربية بالحب والوعي مع أ. ذكرى علي عثمان."
+>
+  <!-- Page Header Banner -->
+  <section class="py-14 sm:py-20 bg-[#FAF9F6]/80 border-b border-[#BEAB98]/40 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+      <SectionBadge text="رسالتنا وهويتنا" color="sage" />
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#36271D]">
+        من نحن؟
+      </h1>
+      <p class="text-base sm:text-lg text-[#5A4537] max-w-2xl mx-auto font-hand font-bold text-xl sm:text-2xl text-[#755C4B]">
+        "نذكر بحب.. لنربي بوعي"
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Narrative Section -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
+      
+      <!-- Card 1: The Platform Story -->
+      <div class="relative bg-[#FAF9F6] p-8 sm:p-12 rounded-[4px] border border-[#BEAB98] shadow-paper">
+        <MaskingTape position="top-center" variant="cream" width="w-36" />
+        
+        <h2 class="text-2xl font-bold text-[#36271D] mb-4 pb-2 border-b border-[#DFDBD2]">
+          قصة البداية.. لماذا «ذكرتني ذكرى»؟
+        </h2>
+
+        <div class="space-y-4 text-base sm:text-lg text-[#4E3F31] leading-relaxed">
+          <p>
+            بدأت فكرة المنصة من واقع يومي نعيشه جميعاً. في كل بيت، تقف أم حائرة أمام نوبة غضب لطفلها، أو تقلق معلمة من انطواء طالب في صفها، أو يتساءل أب عن كيفية وضع حدود واضحة دون أن يخسر صداقة أبنائه.
+          </p>
+          <p>
+            وجدت منصة <strong>«ذكرتني ذكرى»</strong> لتكون أول منصة يمنية متخصصة تقدم استشارات وحلولاً تربوية واقعية نابعة من بيئتنا وثقافتنا، ومبنية على أحدث المعارف التربوية والنفسية العالمية.
+          </p>
+          <p>
+            نحن نؤمن أن كل لحظة عابرة يمكن أن تكون درساً، وكل تحدٍ نمر به مع أطفالنا أو مع أنفسنا هو فرصة ثمينة للنمو وتجديد المحبة.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Visual & Values Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="relative bg-[#D0D3C8] p-6 rounded border border-[#B8BCAD] shadow-paper-sm -rotate-1">
+          <MaskingTape position="top-center" variant="cream" width="w-20" />
+          <h3 class="text-lg font-bold text-[#2A3423] mb-2">مساحة آمنة</h3>
+          <p class="text-sm text-[#3E4937] leading-relaxed">
+            لا نوزع أحكاماً ولا لومات؛ بل نستمع لمخاوفكِ بكل تقدير ونتفهم خصوصية ظروفكِ وتحدياتكِ.
+          </p>
+        </div>
+
+        <div class="relative bg-[#FAF9F6] p-6 rounded border border-[#DFDBD2] shadow-paper-sm rotate-1">
+          <MaskingTape position="top-center" variant="taupe" width="w-20" />
+          <h3 class="text-lg font-bold text-[#36271D] mb-2">علم يلامس الواقع</h3>
+          <p class="text-sm text-[#4E3F31] leading-relaxed">
+            نقدم حلولاً وأدوات قابلة للتطبيق الفعلي داخل البيت اليمني والعربي دون تعقيدات نظرية.
+          </p>
+        </div>
+
+        <div class="relative bg-[#BEAB98] p-6 rounded border border-[#AA9682] shadow-paper-sm -rotate-1">
+          <MaskingTape position="top-center" variant="cream" width="w-20" />
+          <h3 class="text-lg font-bold text-[#2A1E15] mb-2">معكِ خطوة بخطوة</h3>
+          <p class="text-sm text-[#3A2E24] leading-relaxed">
+            التربية ليست وصفة سريعة؛ نحن نرافقكِ في متابعة مستمرة وتعديل الخطط حتى ترين النتيجة.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3: About the Specialist Profile (Designed without requiring photo container) -->
+      <div class="relative bg-[#FAF9F6] p-8 sm:p-12 rounded-[4px] border border-[#BEAB98] shadow-paper">
+        <MaskingTape position="top-center" variant="sage" width="w-36" />
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#DFDBD2]">
+          <div>
+            <span class="text-xs font-bold text-[#755C4B] block uppercase tracking-wider">المؤسسة والمشرفة التربوية</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#36271D]">
+              {siteConfig.specialistName}
+            </h2>
+            <p class="text-base text-[#755C4B] font-medium">{siteConfig.specialistRole}</p>
+          </div>
+
+          <!-- Monogram Badge -->
+          <div class="w-16 h-16 rounded-full bg-[#EDECE8] border-2 border-[#755C4B] flex items-center justify-center text-xl font-hand font-bold text-[#755C4B]">
+            ذ.ع
+          </div>
+        </div>
+
+        <div class="space-y-4 text-base text-[#4E3F31] leading-relaxed">
+          <p>
+            تتمتع أ. ذكرى علي عثمان بخبرة علمية وتربوية متخصصة في توجيه الأسر ورعاية الأطفال في مختلف مراحلهم العمرية، مع تركيز خاص على تعديل السلوك، بناء الثقة بالنفس، وإدارة انفعالات الطفولة المبكرة والمدرسية.
+          </p>
+          <p>
+            تعتمد في جلساتها على منهجية الحوار التفاعلي الهادئ وتقديم بدائل سلوكية مدروسة تمنح الوالدين الأدوات الكفيلة بحل النزاعات المنزلية برفق وثبات.
+          </p>
+
+          <!-- Future Bio Placeholder Strip (easy to expand when user provides more details) -->
+          <div class="mt-6 p-4 bg-[#F0EFEB] rounded border border-dashed border-[#BEAB98] text-xs text-[#715E4C] space-y-1.5">
+            <span class="font-bold text-[#36271D] block">المجالات الاستشارية الرئيسية:</span>
+            <ul class="list-disc list-inside space-y-1">
+              <li>التعامل مع سلوكيات العناد، الغضب، والغيرة بين الإخوة</li>
+              <li>دعم التكيف المدرسي وعلاج مخاوف الانفصال عند الأطفال</li>
+              <li>بناء روتين النوم والشاشات والمسؤوليات اليومية</li>
+              <li>تأهيل الأمهات الجدد وتعزيز الهدوء النفسي في مرحلة التربية الأولى</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#DFDBD2] flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs text-[#715E4C]">
+            <BotanicalDeco variant="leaves" class="w-10 h-10 text-[#5B6852]" />
+            <span>تسعد أ. ذكرى بلقائكِ ومرافقة رحلتكِ الأسرية</span>
+          </div>
+
+          <Button href="/contact#booking" variant="primary">
+            <span>احجزي استشارة خاصة مع أ. ذكرى</span>
+          </Button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
