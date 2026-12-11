@@ -3,20 +3,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MaskingTape from '../components/decorative/MaskingTape.astro';
 import SectionBadge from '../components/ui/SectionBadge.astro';
 import Button from '../components/ui/Button.astro';
-import BotanicalDeco from '../components/decorative/BotanicalDeco.astro';
 import { siteConfig } from '../config/site';
 
-const serviceList = [
+interface ServiceItem {
+  title: string;
+  tag: string;
+  tagBg: string;
+  description: string;
+  features: string[];
+  ctaText: string;
+  href: string;
+  middleCta?: {
+    text: string;
+    href: string;
+  };
+}
+
+const serviceList: ServiceItem[] = [
   {
     title: '1. استشارات تربوية وأسرية خاصة',
     tag: 'جلسة فردية مباشرة',
-    tagBg: 'bg-[#D0D3C8] text-[#3E4937]',
+    tagBg: 'bg-[#CFE7F2] text-[#244A5E]',
     description: 'جلسات إرشادية شخصية بينكِ وبين أ. ذكرى علي عثمان عبر اتصال مرئي أو هاتفي آمن. نناقش خلالها التحدي الذي يواجهكِ مع طفلكِ (مثل العناد، نوبات الغضب، التبول اللاإرادي، مخاوف النوم، أو الخجل الزائد) ونضع معاً خطة تدريجية واضحة ومحددة تناسب بيئة بيتكِ.',
     features: [
       'خصوصية وسرية تامة بنسبة 100%',
       'تحليل مسبق للمشكلة عبر استمارة موجزة',
       'توصيات عملية مكتوبة تصلكِ بعد الجلسة',
-      'متابعة بعدية للتأكد من نجاح التطبيق'
+      'متابعة بعدية للتأكد من نجاح التطبيق',
     ],
     ctaText: 'احجزي استشارتكِ الفردية',
     href: '/contact#booking',
@@ -24,27 +37,31 @@ const serviceList = [
   {
     title: '2. دورات وبرامج تدريبية للأمهات والمربين',
     tag: 'برامج تطبيقية مكثفة',
-    tagBg: 'bg-[#BEAB98] text-[#3A2E24]',
+    tagBg: 'bg-[#DFB8D6] text-[#4B2E4A]',
     description: 'برامج تعليمية ممنهجة تساعدكِ على الانتقال من ردود الفعل العفوية أو الانفعالية إلى استراتيجيات تربوية مدروسة. تشمل تدريبات عملية على لغة الحوار الإيجابي، مهارات التفاوض مع المراهقين، وإدارة روتين الحياة اليومية بهدوء وسلاسة.',
     features: [
       'محتوى تدريبي مبسط بلغة عربية قريبة من القلب',
       'تمارين وتطبيقات واقعية من واقع بيوتنا',
       'مساحة لتبادل التجارب مع أمهات يشاركنكِ نفس التحدي',
-      'حقيبة أدوات ونماذج جاهزة للطباعة'
+      'حقيبة أدوات ونماذج جاهزة للطباعة',
     ],
     ctaText: 'استعلمي عن الدورة القادمة',
     href: '/contact?subject=استفسار_عن_الدورات',
+    middleCta: {
+      text: 'نبذة عن دوراتنا',
+      href: '/#programs',
+    },
   },
   {
     title: '3. مكتبة المقالات والنصائح التربوية',
     tag: 'محتوى متجدد ومجاني',
-    tagBg: 'bg-[#EBE5E0] text-[#553E35]',
+    tagBg: 'bg-[#F6ECF4] text-[#5C3554]',
     description: 'مقالات قصيرة وعميقة تجيب على الأسئلة السريعة التي تطرأ في ذهن كل أم أثناء يومها: كيف أتعامل مع كذب الطفل؟ كيف أهيئه للمدرسة؟ ما الحل مع التعلق الزائد؟ مقالاتنا مكتوبة بأسلوب دافئ ومرن لتقرئيها في دقائق معدودة.',
     features: [
       'مواضيع منتقاة من واقع الأسئلة الأكثر تكراراً',
       'حلول تربوية سريعة ومجربة',
       'إمكانية المشاركة مع الأمهات الأخريات بسهولة',
-      'محدثة بانتظام بأحدث الرؤى التربوية'
+      'محدثة بانتظام بأحدث الرؤى التربوية',
     ],
     ctaText: 'تصفحي مقالات المدونة',
     href: '/blog',
@@ -52,13 +69,13 @@ const serviceList = [
   {
     title: '4. أدوات منزلية وجداول تنظيمية (قريباً)',
     tag: 'أدوات ونماذج تطبيقية',
-    tagBg: 'bg-[#FAF9F6] text-[#715E4C] border border-[#DFDBD2]',
+    tagBg: 'bg-[#FBF9FD] text-[#6D547F] border border-[#E1D9EB]',
     description: 'نماذج ورقية وجداول أنشطة وروتين يومي مصممة بعناية لتساعد أطفالكِ على تنظيم نومهم، تقليل وقت الشاشات، وتحمل مسؤولياتهم بروح مرحة ومحفزة بعيداً عن أسلوب التهديد والعقاب.',
     features: [
       'جداول قابلة للطباعة في المنزل',
       'رسومات لطيفة وألوان هادئة محببة للأطفال',
       'إرشادات للأم لكيفية تفعيل الجدول دون صراع',
-      'تحديثات دورية لنماذج إضافية'
+      'تحديثات دورية لنماذج إضافية',
     ],
     ctaText: 'تابعي جديد الأدوات',
     href: '/contact?subject=أدوات_منزلية',
@@ -71,13 +88,13 @@ const serviceList = [
   description="تعرفي على خدمات منصة ذكرتني ذكرى: استشارات تربوية خاصة، دورات وبرامج للأمهات، مقالات توعوية، وأدوات عملية لتيسير التربية اليومية."
 >
   <!-- Page Header -->
-  <section class="py-14 sm:py-20 bg-[#FAF9F6]/80 border-b border-[#BEAB98]/40 text-center">
+  <section class="py-14 sm:py-20 bg-[#FBF9FD]/85 border-b border-[#C78FB9]/40 text-center">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-4">
-      <SectionBadge text="خدماتنا وبرامجنا" color="sage" />
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#36271D]">
+      <SectionBadge text="خدماتنا وبرامجنا" color="sky" />
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#332245]">
         ماذا نقدم لكِ في المنصة؟
       </h1>
-      <p class="text-base sm:text-lg text-[#5A4537] max-w-2xl mx-auto">
+      <p class="text-base sm:text-lg text-[#452E54] max-w-2xl mx-auto">
         حلول مرنة ومدروسة تناسب مرحلة طفلكِ الحالية وتمنحكِ الأمان والمعرفة لتكوني الأم التي تحلمين بها.
       </p>
     </div>
@@ -87,13 +104,13 @@ const serviceList = [
   <section class="py-16 sm:py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
       {serviceList.map((service, idx) => {
-        const tapeVariants = ['cream', 'sage', 'taupe', 'cream'] as const;
+        const tapeVariants = ['cream', 'sky', 'lilac', 'cream'] as const;
         return (
-          <div class="relative bg-[#FAF9F6] p-8 sm:p-12 rounded-[4px] border border-[#BEAB98] shadow-paper">
+          <div class="relative bg-[#FBF9FD] p-8 sm:p-12 pt-10 rounded-[4px] border border-[#C78FB9] shadow-paper">
             <MaskingTape position="top-center" variant={tapeVariants[idx]} width="w-32" />
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#DFDBD2]">
-              <h2 class="text-2xl font-bold text-[#36271D]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E1D9EB]">
+              <h2 class="text-2xl font-bold text-[#332245]">
                 {service.title}
               </h2>
               <span class:list={['px-3 py-1 text-xs font-bold rounded-xs self-start sm:self-auto', service.tagBg]}>
@@ -101,17 +118,19 @@ const serviceList = [
               </span>
             </div>
 
-            <p class="text-base sm:text-lg text-[#4E3F31] leading-relaxed mb-6">
+            <p class="text-base sm:text-lg text-[#452E54] leading-relaxed mb-6">
               {service.description}
             </p>
 
             <!-- Features checklist -->
-            <div class="mb-8 p-5 bg-[#F0EFEB] rounded border border-[#DFDBD2]">
-              <span class="block text-xs font-bold text-[#755C4B] mb-3 uppercase tracking-wider">ماذا تتضمن هذه الخدمة؟</span>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#3E3026]">
+            <div class="mb-8 p-5 bg-[#F6F3FA] rounded border border-[#E1D9EB]">
+              <span class="block text-xs font-bold text-[#6E518A] mb-3 uppercase tracking-wider">ماذا تتضمن هذه الخدمة؟</span>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#332245]">
                 {service.features.map((feature) => (
                   <li class="flex items-center gap-2">
-                    <span class="text-[#5B6852] font-bold">✓</span>
+                    <svg class="w-4 h-4 text-[#437A96] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -121,10 +140,19 @@ const serviceList = [
             <div class="flex flex-wrap items-center gap-4">
               <Button href={service.href} variant="primary">
                 <span>{service.ctaText}</span>
-                <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                 </svg>
               </Button>
+
+              {service.middleCta && (
+                <Button href={service.middleCta.href} variant="outline">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                  <span>{service.middleCta.text}</span>
+                </Button>
+              )}
 
               <Button href={siteConfig.contact.whatsappUrl} target="_blank" variant="secondary">
                 <span>استفسار سريع عبر واتساب</span>
@@ -137,32 +165,32 @@ const serviceList = [
   </section>
 
   <!-- How it works steps -->
-  <section class="py-16 bg-[#EDECE8] border-t border-[#BEAB98]/40">
+  <section class="py-16 bg-[#F3EFF7] border-t border-[#C78FB9]/40">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-10">
       <div>
-        <SectionBadge text="خطوات بسيطة" color="taupe" />
-        <h2 class="text-2xl sm:text-3xl font-bold text-[#36271D] mt-2">
+        <SectionBadge text="خطوات بسيطة" color="lilac" />
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#332245] mt-2">
           كيف تبدأ جلستكِ الاستشارية؟
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-right">
-        <div class="p-6 bg-[#FAF9F6] rounded border border-[#DFDBD2] shadow-sm relative">
-          <span class="text-3xl font-bold text-[#BEAB98] block mb-2 font-hand">٠١</span>
-          <h3 class="font-bold text-[#36271D] text-lg mb-1">اختيار الموعد</h3>
-          <p class="text-sm text-[#5A4537]">حددي اليوم والساعة التي تناسب جدولكِ من تقويم المواعيد المباشر.</p>
+        <div class="p-6 bg-[#FBF9FD] rounded border border-[#E1D9EB] shadow-sm relative">
+          <span class="text-3xl font-bold text-[#C78FB9] block mb-2 font-hand">٠١</span>
+          <h3 class="font-bold text-[#332245] text-lg mb-1">اختيار الموعد</h3>
+          <p class="text-sm text-[#452E54]">حددي اليوم والساعة التي تناسب جدولكِ من تقويم المواعيد المباشر.</p>
         </div>
 
-        <div class="p-6 bg-[#FAF9F6] rounded border border-[#DFDBD2] shadow-sm relative">
-          <span class="text-3xl font-bold text-[#D0D3C8] block mb-2 font-hand">٠٢</span>
-          <h3 class="font-bold text-[#36271D] text-lg mb-1">جلسة الحوار</h3>
-          <p class="text-sm text-[#5A4537]">لقاء خاص ومريح مع أ. ذكرى لمناقشة الحالة وفهم أبعادها بدقة.</p>
+        <div class="p-6 bg-[#FBF9FD] rounded border border-[#E1D9EB] shadow-sm relative">
+          <span class="text-3xl font-bold text-[#99C9DF] block mb-2 font-hand">٠٢</span>
+          <h3 class="font-bold text-[#332245] text-lg mb-1">جلسة الحوار</h3>
+          <p class="text-sm text-[#452E54]">لقاء خاص ومريح مع أ. ذكرى لمناقشة الحالة وفهم أبعادها بدقة.</p>
         </div>
 
-        <div class="p-6 bg-[#FAF9F6] rounded border border-[#DFDBD2] shadow-sm relative">
-          <span class="text-3xl font-bold text-[#755C4B] block mb-2 font-hand">٠٣</span>
-          <h3 class="font-bold text-[#36271D] text-lg mb-1">الخطة العملية</h3>
-          <p class="text-sm text-[#5A4537]">استلام خطة خطوات تدريجية واضحة للتطبيق الفوري ومتابعة النتائج.</p>
+        <div class="p-6 bg-[#FBF9FD] rounded border border-[#E1D9EB] shadow-sm relative">
+          <span class="text-3xl font-bold text-[#6E518A] block mb-2 font-hand">٠٣</span>
+          <h3 class="font-bold text-[#332245] text-lg mb-1">الخطة العملية</h3>
+          <p class="text-sm text-[#452E54]">استلام خطة خطوات تدريجية واضحة للتطبيق الفوري ومتابعة النتائج.</p>
         </div>
       </div>
 

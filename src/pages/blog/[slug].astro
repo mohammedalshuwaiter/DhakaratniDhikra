@@ -2,9 +2,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MaskingTape from '../../components/decorative/MaskingTape.astro';
-import SectionBadge from '../../components/ui/SectionBadge.astro';
 import Button from '../../components/ui/Button.astro';
 import BotanicalDeco from '../../components/decorative/BotanicalDeco.astro';
+import InstagramVideoPlayer from '../../components/blog/InstagramVideoPlayer.astro';
 import { siteConfig } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -23,9 +23,9 @@ const { post } = Astro.props;
 const { Content } = await post.render();
 
 const typeColors = {
-  'مقال': 'bg-[#D0D3C8] text-[#3E4937]',
-  'نصيحة': 'bg-[#EBE5E0] text-[#553E35]',
-  'فيديو': 'bg-[#BEAB98] text-[#3A2E24]',
+  'مقال': 'bg-[#CFE7F2] text-[#244A5E]',
+  'نصيحة': 'bg-[#F6ECF4] text-[#5C3554]',
+  'فيديو': 'bg-[#DFB8D6] text-[#4B2E4A]',
 };
 ---
 
@@ -35,72 +35,86 @@ const typeColors = {
 >
   <article class="py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      
+
       <!-- Breadcrumbs -->
-      <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#715E4C] mb-8 pb-3 border-b border-[#BEAB98]/30">
-        <a href="/" class="hover:text-[#36271D] hover:underline">الرئيسية</a>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#6D547F] mb-8 pb-3 border-b border-[#C78FB9]/35">
+        <a href="/" class="hover:text-[#332245] hover:underline">الرئيسية</a>
         <span>/</span>
-        <a href="/blog" class="hover:text-[#36271D] hover:underline">المدونة</a>
+        <a href="/blog" class="hover:text-[#332245] hover:underline">المدونة</a>
         <span>/</span>
-        <span class="text-[#36271D] font-medium truncate">{post.data.title}</span>
+        <span class="text-[#332245] font-medium truncate">{post.data.title}</span>
       </nav>
 
       <!-- Main Article Paper Container -->
-      <div class="relative bg-[#FAF9F6] p-8 sm:p-14 rounded-[4px] border border-[#BEAB98] shadow-paper">
+      <div class="relative bg-[#FBF9FD] p-8 sm:p-14 pt-10 rounded-[4px] border border-[#C78FB9] shadow-paper">
         <!-- Masking Tape Header Accent -->
         <MaskingTape position="top-center" variant="cream" width="w-40" />
 
         <!-- Article Header -->
-        <header class="space-y-4 pb-8 mb-8 border-b border-[#DFDBD2]">
+        <header class="space-y-4 pb-8 mb-8 border-b border-[#E1D9EB]">
           <div class="flex flex-wrap items-center gap-2.5 text-xs">
             <span class:list={['px-2.5 py-0.5 rounded-xs font-semibold', typeColors[post.data.type]]}>
               {post.data.type}
             </span>
-            <span class="px-2.5 py-0.5 bg-[#EDECE8] text-[#5A4537] rounded-xs font-medium">
+            <span class="px-2.5 py-0.5 bg-[#F3EFF7] text-[#452E54] rounded-xs font-medium">
               {post.data.category}
             </span>
-            <span class="text-[#715E4C] mr-auto">
+            <span class="text-[#6D547F] mr-auto">
               {post.data.readTime}
             </span>
           </div>
 
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D] leading-[1.3]">
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#332245] leading-[1.3]">
             {post.data.title}
           </h1>
 
-          <div class="flex items-center gap-3 pt-2 text-xs text-[#715E4C]">
-            <span class="font-bold text-[#755C4B]">بقلم: {post.data.author}</span>
+          <div class="flex items-center gap-3 pt-2 text-xs text-[#6D547F]">
+            <span class="font-bold text-[#6E518A]">بقلم: {post.data.author}</span>
             <span>•</span>
             <time datetime={post.data.publishDate}>{post.data.publishDate}</time>
           </div>
         </header>
 
+        {post.data.videoUrl && (
+          <InstagramVideoPlayer videoUrl={post.data.videoUrl} title={post.data.title} />
+        )}
+
         <!-- Article Body with warm typography -->
-        <div class="prose prose-stone max-w-none text-[#443529] text-base sm:text-lg leading-relaxed space-y-6 font-sans">
+        <div class="max-w-none text-[#332245] text-base sm:text-lg leading-relaxed space-y-6 font-sans [&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-[#6E518A] [&>h3]:pt-2 [&>ol]:list-decimal [&>ol]:list-inside [&>ol]:space-y-3 [&>ul]:list-disc [&>ul]:list-inside [&>ul]:space-y-2">
           <Content />
         </div>
 
         <!-- Post Footer Author & Deco -->
-        <div class="mt-12 pt-8 border-t border-[#DFDBD2] flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-[#EDECE8] border border-[#755C4B] flex items-center justify-center font-hand font-bold text-xl text-[#755C4B]">
-              ذ.ع
+        <div class="mt-12 pt-8 border-t border-[#E1D9EB] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#6E518A]/70 shadow-sm shrink-0 bg-[#F3EFF7]">
+              <picture>
+                <source srcset="/images/specialist/dhikra-avatar.webp" type="image/webp" />
+                <img
+                  src="/images/specialist/dhikra-avatar.jpg"
+                  alt={siteConfig.specialistName}
+                  width="56"
+                  height="56"
+                  class="w-full h-full object-cover object-top"
+                  loading="lazy"
+                />
+              </picture>
             </div>
             <div>
-              <span class="block text-sm font-bold text-[#36271D]">{siteConfig.specialistName}</span>
-              <span class="text-xs text-[#715E4C]">{siteConfig.specialistRole}</span>
+              <span class="block text-sm font-bold text-[#332245]">{siteConfig.specialistName}</span>
+              <span class="text-xs text-[#6D547F]">{siteConfig.specialistRole}</span>
             </div>
           </div>
 
-          <BotanicalDeco variant="branch" class="w-16 h-16 text-[#5B6852]" />
+          <BotanicalDeco variant="branch" class="w-16 h-16 text-[#437A96]" />
         </div>
 
         <!-- Reassurance Consultation Callout Box -->
-        <div class="mt-10 p-6 bg-[#F0EFEB] rounded border border-dashed border-[#BEAB98] space-y-3">
-          <h3 class="text-lg font-bold text-[#36271D]">
+        <div class="mt-10 p-6 bg-[#F6F3FA] rounded border border-dashed border-[#C78FB9] space-y-3">
+          <h3 class="text-lg font-bold text-[#332245]">
             هل يمر طفلكِ بتحدٍ مشابه وترغبين بحل مخصص؟
           </h3>
-          <p class="text-sm text-[#5A4537] leading-relaxed">
+          <p class="text-sm text-[#452E54] leading-relaxed">
             الاستشارة التربوية الفردية تمنحكِ فرصة للحديث عن تفاصيل سلوك طفلكِ ووضع خطة تناسب طبيعة بيتكِ.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -119,9 +133,9 @@ const typeColors = {
       <div class="mt-8 text-center">
         <a
           href="/blog"
-          class="inline-flex items-center gap-2 text-sm font-bold text-[#755C4B] hover:text-[#36271D] hover:underline"
+          class="inline-flex items-center gap-2 text-sm font-bold text-[#6E518A] hover:text-[#332245] hover:underline"
         >
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" />
           </svg>
           <span>العودة إلى مكتبة المقالات</span>

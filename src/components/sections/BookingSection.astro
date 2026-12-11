@@ -1,103 +1,53 @@
 ---
-import { siteConfig } from '../../config/site';
 import MaskingTape from '../decorative/MaskingTape.astro';
 import SectionBadge from '../ui/SectionBadge.astro';
-import Button from '../ui/Button.astro';
 import BotanicalDeco from '../decorative/BotanicalDeco.astro';
+import BookingCalendarWidget from '../ui/BookingCalendarWidget.astro';
 ---
 
-<section id="booking" class="py-20 sm:py-24 bg-[#EBE5E0]/70 border-y border-[#BEAB98]/40 relative scroll-mt-20">
+<section id="booking" class="py-20 sm:py-24 bg-[#F6ECF4]/75 border-y border-[#C78FB9]/40 relative scroll-mt-20 overflow-x-clip">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+
     <!-- Header -->
     <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-      <SectionBadge text="حجز مباشر وميسر" color="brown" />
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+      <SectionBadge text="حجز مباشر" color="plum" />
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#332245]">
         احجزي استشارتك التربوية
       </h2>
-      <p class="text-base sm:text-lg text-[#5A4537]">
-        اختاري الوقت الذي يناسبكِ وابدئي حديثكِ مع أ. ذكرى بكل أمان وسرية.
+      <p class="text-base sm:text-lg text-[#452E54]">
+        اختاري نوع الجلسة والوقت الذي يناسبكِ وابدئي حديثكِ مع أ. ذكرى بكل أمان وسرية.
       </p>
     </div>
 
     <!-- Main Booking Paper Card Container -->
-    <div class="relative bg-[#FAF9F6] rounded-md border border-[#BEAB98] shadow-paper p-6 sm:p-10">
-      <MaskingTape position="top-center" variant="cream" width="w-36" />
-      <MaskingTape position="corner-right" variant="taupe" width="w-24" />
-
-      <!-- Top Quick Info Strip -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8 mb-8 border-b border-[#BEAB98]/40 text-center">
-        <div class="p-3 bg-[#F0EFEB] rounded border border-[#DFDBD2]">
-          <span class="block text-xs text-[#755C4B] font-bold">السرية والأمان</span>
-          <span class="text-xs sm:text-sm font-semibold text-[#36271D]">جلسات فردية خاصة بالكامل</span>
-        </div>
-        <div class="p-3 bg-[#F0EFEB] rounded border border-[#DFDBD2]">
-          <span class="block text-xs text-[#755C4B] font-bold">المرونة</span>
-          <span class="text-xs sm:text-sm font-semibold text-[#36271D]">اختيار الموعد المناسب لجدولكِ</span>
-        </div>
-        <div class="p-3 bg-[#F0EFEB] rounded border border-[#DFDBD2]">
-          <span class="block text-xs text-[#755C4B] font-bold">المتابعة</span>
-          <span class="text-xs sm:text-sm font-semibold text-[#36271D]">خطة واضحة وتوصيات محددة</span>
-        </div>
+    <div class="relative">
+      <!-- Botanical Deco tucked outside top-left behind the card border so it never overlaps iframe -->
+      <div class="absolute -top-8 -left-4 hidden md:block pointer-events-none z-0">
+        <BotanicalDeco variant="leaves" class="w-16 h-16 text-[#437A96] opacity-85" />
       </div>
 
-      <!-- Action Buttons Row -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-        <Button
-          href={siteConfig.booking.googleCalendarUrl}
-          target="_blank"
-          variant="primary"
-          size="lg"
-          class="w-full sm:w-auto"
-        >
-          <!-- Calendar Icon -->
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>احجزي موعدك الآن عبر التقويم</span>
-        </Button>
+      <div class="relative z-10 bg-[#FBF9FD] rounded-md border border-[#C78FB9] shadow-paper p-6 sm:p-10 pt-9 sm:pt-10">
+        <MaskingTape position="top-center" variant="cream" width="w-36" />
+        <MaskingTape position="corner-right" variant="lilac" width="w-24" class="hidden sm:block" />
 
-        <Button
-          href={siteConfig.contact.whatsappUrl}
-          target="_blank"
-          variant="whatsapp"
-          size="lg"
-          class="w-full sm:w-auto"
-        >
-          <!-- WhatsApp Icon -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-          </svg>
-          <span>تواصلي عبر واتساب</span>
-        </Button>
-      </div>
-
-      <!-- Google Calendar Appointment Schedule Embedded iFrame -->
-      <div class="mt-4 rounded border border-[#DFDBD2] overflow-hidden bg-white shadow-inner">
-        <div class="bg-[#EDECE8] px-4 py-2 border-b border-[#DFDBD2] flex items-center justify-between text-xs text-[#715E4C]">
-          <span>جدول المواعيد المتاحة مباشرة</span>
-          <span class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            متاح للحجز
-          </span>
+        <!-- Top Quick Info Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8 mb-8 border-b border-[#C78FB9]/40 text-center">
+          <div class="p-3 bg-[#F6F3FA] rounded border border-[#E1D9EB]">
+            <span class="block text-xs text-[#6E518A] font-bold">السرية والأمان</span>
+            <span class="text-xs sm:text-sm font-semibold text-[#332245]">جلسات فردية خاصة بالكامل</span>
+          </div>
+          <div class="p-3 bg-[#F6F3FA] rounded border border-[#E1D9EB]">
+            <span class="block text-xs text-[#6E518A] font-bold">المرونة</span>
+            <span class="text-xs sm:text-sm font-semibold text-[#332245]">موعد أونلاين أو حضوري في صنعاء</span>
+          </div>
+          <div class="p-3 bg-[#F6F3FA] rounded border border-[#E1D9EB]">
+            <span class="block text-xs text-[#6E518A] font-bold">المتابعة</span>
+            <span class="text-xs sm:text-sm font-semibold text-[#332245]">خطة واضحة وتوصيات محددة</span>
+          </div>
         </div>
-        <iframe
-          src={siteConfig.booking.googleCalendarUrl}
-          style="border: 0"
-          width="100%"
-          height="640"
-          frameborder="0"
-          title="Google Calendar Appointment Scheduling"
-          loading="lazy"
-          class="w-full"
-        ></iframe>
-      </div>
 
-      <!-- Botanical Deco element in the card -->
-      <div class="absolute -bottom-6 -left-4 pointer-events-none z-20">
-        <BotanicalDeco variant="leaves" class="w-16 h-16 text-[#5B6852]" />
+        <BookingCalendarWidget idPrefix="home" showTopActions={true} />
       </div>
-
     </div>
 
   </div>

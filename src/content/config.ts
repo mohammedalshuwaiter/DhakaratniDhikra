@@ -11,6 +11,7 @@ const blogCollection = defineCollection({
     author: z.string().default('أ. ذكرى علي عثمان'),
     readTime: z.string().default('4 دقائق قراءة'),
     pinned: z.boolean().default(false),
+    videoUrl: z.string().url().optional(),
   }),
 });
 

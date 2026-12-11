@@ -1,0 +1,246 @@
+---
+import { siteConfig } from '../../config/site';
+import Button from './Button.astro';
+
+interface Props {
+  idPrefix?: string;
+  showTopActions?: boolean;
+}
+
+const { idPrefix = 'booking', showTopActions = false } = Astro.props;
+
+const onlineUrl = siteConfig.booking.onlineCalendarUrl || siteConfig.booking.googleCalendarUrl;
+const inPersonUrl = siteConfig.booking.inPersonCalendarUrl || '';
+const onlineWaHref = `https://wa.me/${siteConfig.contact.whatsappRaw}?text=${encodeURIComponent('السلام عليكم أ. ذكرى، أرغب في تنسيق موعد أونلاين للاستشارة التربوية.')}`;
+---
+
+<div
+  data-booking-widget={idPrefix}
+  data-online-url={onlineUrl}
+  data-inperson-url={inPersonUrl}
+  data-wa-raw={siteConfig.contact.whatsappRaw}
+  class="space-y-6"
+>
+  <!-- Appointment Mode Selector -->
+  <div class="space-y-2.5">
+    <span class="block text-center text-xs font-bold text-[#6E518A]">
+      اختاري نوع الموعد المطلوب:
+    </span>
+    <div
+      role="tablist"
+      aria-label="اختيار نوع الموعد"
+      class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"
+    >
+      <button
+        type="button"
+        role="tab"
+        id={`${idPrefix}-tab-online`}
+        aria-selected="true"
+        data-mode-btn="online"
+        class="booking-mode-btn group text-right p-4 rounded-[4px] border-2 border-[#6E518A] bg-[#F3E4F0]/55 text-[#332245] shadow-sm transition-all duration-200 flex items-start gap-3 cursor-pointer"
+      >
+        <span class="w-10 h-10 rounded-md bg-[#6E518A] text-[#FBF9FD] flex items-center justify-center shrink-0 transition-colors" data-mode-icon>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-sm sm:text-base font-bold leading-snug">تنسيق موعد أونلاين</span>
+          <span class="block text-xs text-[#6D547F] mt-0.5 leading-relaxed">
+            جلسات عن بُعد عبر غرف اتصال خاصة داخل اليمن وخارجها
+          </span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        id={`${idPrefix}-tab-inperson`}
+        aria-selected="false"
+        data-mode-btn="inperson"
+        class="booking-mode-btn group text-right p-4 rounded-[4px] border border-[#E1D9EB] bg-[#F6F3FA] text-[#452E54] hover:border-[#C78FB9] transition-all duration-200 flex items-start gap-3 cursor-pointer"
+      >
+        <span class="w-10 h-10 rounded-md bg-[#CFE7F2] text-[#244A5E] flex items-center justify-center shrink-0 transition-colors" data-mode-icon>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-sm sm:text-base font-bold leading-snug">تنسيق موعد حضوري</span>
+          <span class="block text-xs text-[#6D547F] mt-0.5 leading-relaxed">
+            جلسات حضورية للأمهات المقيمات في صنعاء بالتنسيق المسبق
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Contextual In-Person Notice (shown when no separate in-person Google Calendar URL is configured yet) -->
+  <div
+    data-inperson-note
+    class="hidden max-w-2xl mx-auto p-3.5 rounded border border-dashed border-[#99C9DF] bg-[#EBF5FA] text-xs sm:text-sm text-[#244A5E] text-center leading-relaxed"
+  >
+    عند اختيار الوقت المناسب من التقويم أدناه، يرجى كتابة <strong>«موعد حضوري — صنعاء»</strong> في خانة الملاحظات أو نوع الموعد، أو تأكيد التنسيق مباشرة عبر واتساب.
+  </div>
+
+  <!-- Optional Action Buttons Row -->
+  {showTopActions && (
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-1">
+      <Button
+        href={onlineUrl}
+        target="_blank"
+        variant="primary"
+        size="lg"
+        class="w-full sm:w-auto"
+        data-calendar-cta
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span data-calendar-cta-text>احجزي موعدك الآن عبر التقويم</span>
+      </Button>
+
+      <Button
+        href={onlineWaHref}
+        target="_blank"
+        variant="whatsapp"
+        size="lg"
+        class="w-full sm:w-auto"
+        data-whatsapp-cta
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+        <span data-whatsapp-cta-text>تنسيق موعد أونلاين عبر واتساب</span>
+      </Button>
+    </div>
+  )}
+
+  <!-- Google Calendar Appointment Schedule Embedded iFrame -->
+  <div class="rounded border border-[#E1D9EB] overflow-hidden bg-white shadow-inner">
+    <div class="bg-[#F3EFF7] px-4 py-2.5 border-b border-[#E1D9EB] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6D547F]">
+      <span data-calendar-label class="font-semibold text-[#332245]">
+        جدول تنسيق موعد أونلاين — أ. ذكرى علي عثمان
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span>متاح للحجز</span>
+      </span>
+    </div>
+    <!-- Google Calendar Appointment Scheduling begin -->
+    <iframe
+      data-calendar-iframe
+      src={onlineUrl}
+      style="border: 0"
+      width="100%"
+      height="640"
+      frameborder="0"
+      title="Google Calendar Appointment Scheduling"
+      loading="lazy"
+      class="w-full"
+    ></iframe>
+    <!-- end Google Calendar Appointment Scheduling -->
+  </div>
+
+  <!-- External Fallback Link -->
+  <div class="text-center">
+    <a
+      data-calendar-external
+      href={onlineUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-xs sm:text-sm text-[#6E518A] hover:underline inline-flex items-center gap-1 font-medium"
+    >
+      <span>هل تواجهين صعوبة في ظهور التقويم؟ افتحيه في نافذة جديدة</span>
+      <svg class="w-3.5 h-3.5 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-booking-widget]').forEach((widget) => {
+    const onlineUrl = widget.dataset.onlineUrl || '';
+    const inPersonUrl = widget.dataset.inpersonUrl || '';
+    const waRaw = widget.dataset.waRaw || '967777856293';
+
+    const buttons = widget.querySelectorAll<HTMLButtonElement>('[data-mode-btn]');
+    const iframe = widget.querySelector<HTMLIFrameElement>('[data-calendar-iframe]');
+    const labelEl = widget.querySelector<HTMLElement>('[data-calendar-label]');
+    const extLink = widget.querySelector<HTMLAnchorElement>('[data-calendar-external]');
+    const calCta = widget.querySelector<HTMLAnchorElement>('[data-calendar-cta]');
+    const waCta = widget.querySelector<HTMLAnchorElement>('[data-whatsapp-cta]');
+    const waCtaText = widget.querySelector<HTMLElement>('[data-whatsapp-cta-text]');
+    const inPersonNote = widget.querySelector<HTMLElement>('[data-inperson-note]');
+
+    const setMode = (mode: 'online' | 'inperson') => {
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.modeBtn === mode;
+        btn.setAttribute('aria-selected', String(isActive));
+
+        const iconBox = btn.querySelector<HTMLElement>('[data-mode-icon]');
+        if (isActive) {
+          btn.classList.remove('border', 'border-[#E1D9EB]', 'bg-[#F6F3FA]', 'text-[#452E54]');
+          btn.classList.add('border-2', 'border-[#6E518A]', 'bg-[#F3E4F0]/55', 'text-[#332245]', 'shadow-sm');
+          if (iconBox) {
+            iconBox.classList.remove('bg-[#CFE7F2]', 'text-[#244A5E]');
+            iconBox.classList.add('bg-[#6E518A]', 'text-[#FBF9FD]');
+          }
+        } else {
+          btn.classList.remove('border-2', 'border-[#6E518A]', 'bg-[#F3E4F0]/55', 'text-[#332245]', 'shadow-sm');
+          btn.classList.add('border', 'border-[#E1D9EB]', 'bg-[#F6F3FA]', 'text-[#452E54]');
+          if (iconBox) {
+            iconBox.classList.remove('bg-[#6E518A]', 'text-[#FBF9FD]');
+            iconBox.classList.add('bg-[#CFE7F2]', 'text-[#244A5E]');
+          }
+        }
+      });
+
+      const targetUrl = mode === 'inperson' && inPersonUrl ? inPersonUrl : onlineUrl;
+
+      if (iframe && targetUrl && iframe.getAttribute('src') !== targetUrl) {
+        iframe.setAttribute('src', targetUrl);
+      }
+      if (extLink && targetUrl) {
+        extLink.setAttribute('href', targetUrl);
+      }
+      if (calCta && targetUrl) {
+        calCta.setAttribute('href', targetUrl);
+      }
+
+      if (labelEl) {
+        labelEl.textContent =
+          mode === 'inperson'
+            ? 'جدول تنسيق موعد حضوري (صنعاء) — أ. ذكرى علي عثمان'
+            : 'جدول تنسيق موعد أونلاين — أ. ذكرى علي عثمان';
+      }
+
+      if (inPersonNote) {
+        inPersonNote.classList.toggle('hidden', !(mode === 'inperson' && !inPersonUrl));
+      }
+
+      if (waCta) {
+        const msg =
+          mode === 'inperson'
+            ? 'السلام عليكم أ. ذكرى، أرغب في تنسيق موعد حضوري للاستشارة التربوية في صنعاء.'
+            : 'السلام عليكم أ. ذكرى، أرغب في تنسيق موعد أونلاين للاستشارة التربوية.';
+        waCta.setAttribute('href', `https://wa.me/${waRaw}?text=${encodeURIComponent(msg)}`);
+      }
+      if (waCtaText) {
+        waCtaText.textContent =
+          mode === 'inperson'
+            ? 'تنسيق موعد حضوري عبر واتساب'
+            : 'تنسيق موعد أونلاين عبر واتساب';
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.modeBtn === 'inperson' ? 'inperson' : 'online';
+        setMode(mode);
+      });
+    });
+  });
+</script>

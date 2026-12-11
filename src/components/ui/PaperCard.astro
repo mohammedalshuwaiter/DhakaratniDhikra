@@ -2,9 +2,9 @@
 import MaskingTape from '../decorative/MaskingTape.astro';
 
 interface Props {
-  color?: 'offwhite' | 'sage' | 'taupe' | 'rose' | 'warm';
+  color?: 'offwhite' | 'sky' | 'lilac' | 'blush' | 'warm' | 'sage' | 'taupe' | 'rose';
   tape?: 'top-center' | 'corner-right' | 'corner-left' | 'none';
-  tapeVariant?: 'cream' | 'sage' | 'taupe';
+  tapeVariant?: 'cream' | 'sky' | 'lilac' | 'sage' | 'taupe';
   rotate?: '-2' | '-1' | '0' | '1' | '2';
   pattern?: 'none' | 'grid' | 'lines';
   class?: string;
@@ -21,12 +21,19 @@ const {
   as: Component = 'div',
 } = Astro.props;
 
+const skyStyle = 'bg-[#CFE7F2] text-[#244A5E] border-[#99C9DF]';
+const lilacStyle = 'bg-[#DFB8D6] text-[#4B2E4A] border-[#C78FB9]';
+const blushStyle = 'bg-[#F6ECF4] text-[#5C3554] border-[#EAD4E5]';
+
 const colorStyles = {
-  offwhite: 'bg-[#FAF9F6] text-[#443529] border-[#E2DDD5]',
-  sage: 'bg-[#D0D3C8] text-[#3E4937] border-[#BAC1AF]',
-  taupe: 'bg-[#BEAB98] text-[#3A2E24] border-[#AA9682]',
-  rose: 'bg-[#EBE5E0] text-[#553E35] border-[#D9CBC3]',
-  warm: 'bg-[#F0EFEB] text-[#443529] border-[#DFDBD2]',
+  offwhite: 'bg-[#FBF9FD] text-[#332245] border-[#E1D9EB]',
+  sky: skyStyle,
+  sage: skyStyle,
+  lilac: lilacStyle,
+  taupe: lilacStyle,
+  blush: blushStyle,
+  rose: blushStyle,
+  warm: 'bg-[#F6F3FA] text-[#332245] border-[#E1D9EB]',
 };
 
 const rotateStyles = {

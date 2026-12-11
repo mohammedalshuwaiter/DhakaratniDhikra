@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config/site';
+import { activeFonts } from '../config/fonts';
 
 interface Props {
   title?: string;
@@ -17,23 +18,22 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://dhakaratni-dhikra.netlify.app');
+const fontCssVars = `--font-sans: ${activeFonts.sans}; --font-heading: ${activeFonts.heading}; --font-hand: ${activeFonts.hand};`;
 ---
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl" class="scroll-smooth" style={fontCssVars}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Google Fonts: Noto Sans Arabic, IBM Plex Sans Arabic, and Amiri -->
+    <!-- Google Fonts (Managed via src/config/fonts.ts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href={activeFonts.googleFontsUrl} rel="stylesheet" />
 
     <!-- SEO Meta Tags -->
     <title>{title}</title>
@@ -56,7 +56,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://dhakarat
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(ogImage, canonicalURL)} />
   </head>
-  <body class="min-h-screen flex flex-col selection:bg-taupe selection:text-brown-deep">
+  <body class="min-h-screen flex flex-col selection:bg-lilac selection:text-plum-deep">
     <!-- Header -->
     <Header currentPath={Astro.url.pathname} />
 

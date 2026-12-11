@@ -1,6 +1,6 @@
 ---
 interface Props {
-  variant?: 'cream' | 'sage' | 'taupe';
+  variant?: 'cream' | 'sky' | 'lilac' | 'sage' | 'taupe';
   position?: 'top-center' | 'corner-right' | 'corner-left' | 'custom';
   rotate?: number;
   width?: string;
@@ -15,10 +15,15 @@ const {
   class: className = '',
 } = Astro.props;
 
+const skyTape = 'bg-[#CFE7F2]/85 border-x-2 border-dashed border-[#99C9DF]/70 shadow-[0_1px_3px_rgba(51,34,69,0.12)]';
+const lilacTape = 'bg-[#DFB8D6]/80 border-x-2 border-dashed border-[#C78FB9]/70 shadow-[0_1px_3px_rgba(51,34,69,0.12)]';
+
 const variantStyles = {
-  cream: 'bg-[#F2ECE1]/90 border-x-2 border-dashed border-[#BEAB98]/50 shadow-[0_1px_3px_rgba(78,63,49,0.12)]',
-  sage: 'bg-[#D6D9CD]/85 border-x-2 border-dashed border-[#A8AF9F]/60 shadow-[0_1px_3px_rgba(78,63,49,0.12)]',
-  taupe: 'bg-[#C9B9A8]/85 border-x-2 border-dashed border-[#9B8570]/60 shadow-[0_1px_3px_rgba(78,63,49,0.12)]',
+  cream: 'bg-[#F7F1FA]/90 border-x-2 border-dashed border-[#C78FB9]/55 shadow-[0_1px_3px_rgba(51,34,69,0.12)]',
+  sky: skyTape,
+  sage: skyTape,
+  lilac: lilacTape,
+  taupe: lilacTape,
 };
 
 const positionStyles = {

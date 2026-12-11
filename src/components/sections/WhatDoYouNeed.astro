@@ -9,8 +9,8 @@ const needs = [
     description: 'التربية اليومية، السلوك، والمواقف التي تحيّرك مع طفلك.',
     ctaText: 'استكشفي المقالات والنصائح',
     href: '/blog',
-    cardColor: 'bg-[#D0D3C8]',
-    borderColor: 'border-[#B8BCAD]',
+    cardColor: 'bg-[#CFE7F2]',
+    borderColor: 'border-[#99C9DF]',
     tapeVariant: 'cream' as const,
     rotate: '-rotate-1',
     hoverRotate: 'hover:rotate-0',
@@ -22,9 +22,9 @@ const needs = [
     description: 'مساحة آمنة للتحدث والتعبير والاستماع دون أي أحكام مسبقة.',
     ctaText: 'تعرّفي إلى رسالتنا',
     href: '/about',
-    cardColor: 'bg-[#EBE5E0]',
-    borderColor: 'border-[#D5C6BD]',
-    tapeVariant: 'taupe' as const,
+    cardColor: 'bg-[#F6ECF4]',
+    borderColor: 'border-[#EAD4E5]',
+    tapeVariant: 'lilac' as const,
     rotate: 'rotate-1',
     hoverRotate: 'hover:rotate-0',
     iconPath: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
@@ -33,11 +33,11 @@ const needs = [
     id: 3,
     title: 'أريد أن أتعلّم',
     description: 'دورات وبرامج وأدوات تربوية عملية مبنية على أسس واضحة.',
-    ctaText: 'استعراضي البرامج والخدمات',
+    ctaText: 'استعرضي البرامج والخدمات',
     href: '/services',
-    cardColor: 'bg-[#FAF9F6]',
-    borderColor: 'border-[#DFDBD2]',
-    tapeVariant: 'sage' as const,
+    cardColor: 'bg-[#FBF9FD]',
+    borderColor: 'border-[#E1D9EB]',
+    tapeVariant: 'sky' as const,
     rotate: '-rotate-2',
     hoverRotate: 'hover:rotate-0',
     iconPath: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
@@ -48,8 +48,8 @@ const needs = [
     description: 'تحدثي مباشرة مع أ. ذكرى وابدئي بخطوة واضحة لحل التحدي.',
     ctaText: 'احجزي موعدك الآن',
     href: '#booking',
-    cardColor: 'bg-[#BEAB98]',
-    borderColor: 'border-[#AA9682]',
+    cardColor: 'bg-[#DFB8D6]',
+    borderColor: 'border-[#C78FB9]',
     tapeVariant: 'cream' as const,
     rotate: 'rotate-2',
     hoverRotate: 'hover:rotate-0',
@@ -58,16 +58,16 @@ const needs = [
 ];
 ---
 
-<section id="need" class="py-16 sm:py-20 bg-[#F0EFEB]/70 border-y border-[#BEAB98]/30 relative scroll-mt-24">
+<section id="need" class="py-16 sm:py-20 bg-[#F6F3FA]/80 border-y border-[#C78FB9]/35 relative scroll-mt-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+
     <!-- Section Header -->
     <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-      <SectionBadge text="احتياجك أولاً" color="taupe" />
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+      <SectionBadge text="احتياجك أولاً" color="lilac" />
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#332245]">
         ماذا تحتاجين اليوم؟
       </h2>
-      <p class="text-sm sm:text-base text-[#5A4537]">
+      <p class="text-sm sm:text-base text-[#452E54]">
         كل أم تمر بمراحل مختلفة من التساؤل أو التحدي. اختاري ما يعبر عنكِ لنقدم لكِ الدعم الأنسب.
       </p>
     </div>
@@ -78,12 +78,12 @@ const needs = [
         <a
           href={item.href}
           class:list={[
-            'group relative p-6 rounded-[3px] border shadow-paper transition-all duration-300 flex flex-col justify-between block focus-visible:outline-none',
+            'group relative p-6 pt-7 sm:pt-8 rounded-[3px] border shadow-paper transition-all duration-300 flex flex-col justify-between block focus-visible:outline-none',
             item.cardColor,
             item.borderColor,
             item.rotate,
             item.hoverRotate,
-            'hover:-translate-y-1.5 hover:shadow-paper-pinned'
+            'hover:-translate-y-1.5 hover:shadow-paper-pinned',
           ]}
         >
           <!-- Masking Tape on top of each card -->
@@ -91,25 +91,25 @@ const needs = [
 
           <!-- Card Header & Icon -->
           <div>
-            <div class="w-10 h-10 rounded-full bg-[#FAF9F6]/80 border border-current/20 flex items-center justify-center text-[#3E3026] mb-4">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <div class="w-10 h-10 rounded-full bg-[#FBF9FD]/85 border border-current/20 flex items-center justify-center text-[#332245] mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d={item.iconPath} />
               </svg>
             </div>
 
-            <h3 class="text-lg font-bold text-[#2A1E15] mb-2 group-hover:text-[#755C4B] transition-colors">
+            <h3 class="text-lg font-bold text-[#21152E] mb-2 group-hover:text-[#6E518A] transition-colors">
               {item.title}
             </h3>
 
-            <p class="text-sm text-[#4E3F31] leading-relaxed mb-6">
+            <p class="text-sm text-[#452E54] leading-relaxed mb-6">
               {item.description}
             </p>
           </div>
 
           <!-- Bottom Action indicator -->
-          <div class="pt-4 border-t border-current/15 flex items-center justify-between text-xs font-bold text-[#36271D]">
+          <div class="pt-4 border-t border-current/15 flex items-center justify-between text-xs font-bold text-[#332245]">
             <span>{item.ctaText}</span>
-            <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
           </div>

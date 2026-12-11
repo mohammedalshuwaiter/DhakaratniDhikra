@@ -6,33 +6,33 @@ import BotanicalDeco from '../decorative/BotanicalDeco.astro';
 import { siteConfig } from '../../config/site';
 ---
 
-<section id="specialist" class="py-20 sm:py-24 bg-[#E8E5DF]/60 border-y border-[#BEAB98]/30 relative">
+<section id="specialist" class="py-20 sm:py-24 bg-[#ECE6F2]/60 border-y border-[#C78FB9]/35 relative overflow-x-clip">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+
     <!-- Editorial Specialist Feature Card -->
-    <div class="relative bg-[#FAF9F6] rounded-md border border-[#BEAB98]/60 shadow-paper p-8 sm:p-12 lg:p-14 overflow-hidden">
-      
+    <div class="relative bg-[#FBF9FD] rounded-md border border-[#C78FB9]/60 shadow-paper p-7 sm:p-12 lg:p-14 overflow-visible">
+
       <!-- Masking Tape Accents -->
       <MaskingTape position="top-center" variant="cream" width="w-36" />
-      <MaskingTape position="corner-left" variant="sage" width="w-24" />
+      <MaskingTape position="corner-left" variant="sky" width="w-24" class="hidden sm:block" />
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        
-        <!-- Right Column: Editorial Bio & Message (7 cols) -->
+
+        <!-- Right Column: Editorial Bio & Message (8 cols) -->
         <div class="lg:col-span-8 space-y-5">
-          <SectionBadge text="الأخصائية التربوية" color="brown" />
+          <SectionBadge text="الأخصائية التربوية" color="plum" />
 
           <div class="space-y-1">
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#332245]">
               تعرّفي إلى {siteConfig.specialistName}
             </h2>
-            <p class="text-base sm:text-lg font-medium text-[#755C4B]">
+            <p class="text-base sm:text-lg font-medium text-[#6E518A]">
               {siteConfig.specialistRole}
             </p>
           </div>
 
           <!-- Professional Bio Statement -->
-          <div class="space-y-3.5 text-base sm:text-lg text-[#4E3F31] leading-relaxed">
+          <div class="space-y-3.5 text-base sm:text-lg text-[#452E54] leading-relaxed">
             <p>
               أخصائية تربوية متخصصة في الإرشاد الأسري والتربية الواعية، كرّست جهودها لمرافقة الأمهات وأولياء الأمور في فهم سلوك الأبناء وتجاوز تحديات التربية اليومية بمنهج يجمع بين العلم الحديث والدفء الإنساني.
             </p>
@@ -43,17 +43,17 @@ import { siteConfig } from '../../config/site';
 
           <!-- Core Pillars / Values -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-center">
-              <span class="block text-xs text-[#7A5B50] font-bold mb-1">المنهج</span>
-              <span class="text-sm font-semibold text-[#36271D]">التربية بالحب والوعي</span>
+            <div class="p-3.5 bg-[#F6F3FA] rounded border border-[#E1D9EB] text-center">
+              <span class="block text-xs text-[#7D4F72] font-bold mb-1">المنهج</span>
+              <span class="text-sm font-semibold text-[#332245]">التربية بالحب والوعي</span>
             </div>
-            <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-center">
-              <span class="block text-xs text-[#7A5B50] font-bold mb-1">المساحة</span>
-              <span class="text-sm font-semibold text-[#36271D]">استماع سري دون أحكام</span>
+            <div class="p-3.5 bg-[#F6F3FA] rounded border border-[#E1D9EB] text-center">
+              <span class="block text-xs text-[#7D4F72] font-bold mb-1">المساحة</span>
+              <span class="text-sm font-semibold text-[#332245]">استماع سري دون أحكام</span>
             </div>
-            <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] text-center">
-              <span class="block text-xs text-[#7A5B50] font-bold mb-1">الهدف</span>
-              <span class="text-sm font-semibold text-[#36271D]">أسرة هادئة متماسكة</span>
+            <div class="p-3.5 bg-[#F6F3FA] rounded border border-[#E1D9EB] text-center">
+              <span class="block text-xs text-[#7D4F72] font-bold mb-1">الهدف</span>
+              <span class="text-sm font-semibold text-[#332245]">أسرة هادئة متماسكة</span>
             </div>
           </div>
 
@@ -61,7 +61,7 @@ import { siteConfig } from '../../config/site';
           <div class="pt-4 flex flex-wrap items-center gap-4">
             <Button href="/about" variant="primary">
               <span>المزيد عن أ. ذكرى</span>
-              <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+              <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
               </svg>
             </Button>
@@ -72,28 +72,38 @@ import { siteConfig } from '../../config/site';
           </div>
         </div>
 
-        <!-- Left Column: Dignified Editorial Monogram & Seal (4 cols) -->
-        <!-- Dignified editorial design replacing any photo container as requested -->
+        <!-- Left Column: Paper Collage Portrait Frame (4 cols) -->
         <div class="lg:col-span-4 flex justify-center">
-          <div class="relative w-full max-w-xs bg-[#F0EFEB] p-6 rounded border-2 border-dashed border-[#BEAB98] text-center space-y-4 shadow-sm">
-            <MaskingTape position="top-center" variant="taupe" width="w-20" />
-            
-            <!-- Monogram Seal -->
-            <div class="w-20 h-20 mx-auto rounded-full bg-[#EDECE8] border-2 border-[#755C4B] flex items-center justify-center shadow-inner">
-              <span class="font-hand text-3xl font-bold text-[#755C4B]">ذ.ع</span>
-            </div>
+          <div class="relative w-full max-w-[290px]">
+            <!-- Soft tilted sky backing paper -->
+            <div class="absolute -top-2 -left-2 w-full h-full bg-[#CFE7F2] rounded border border-[#99C9DF] -rotate-2 opacity-80 pointer-events-none" aria-hidden="true"></div>
 
-            <div>
-              <h3 class="text-lg font-bold text-[#36271D]">{siteConfig.specialistName}</h3>
-              <p class="text-xs text-[#715E4C] mt-0.5">{siteConfig.specialistRole}</p>
-            </div>
+            <!-- Main Polaroid Frame -->
+            <div class="relative bg-[#FBF9FD] p-3 pt-5 rounded border border-[#C78FB9]/60 shadow-paper text-center space-y-3 rotate-1 hover:rotate-0 transition-transform duration-300">
+              <MaskingTape position="top-center" variant="lilac" width="w-24" />
 
-            <div class="p-3 bg-[#FAF9F6] rounded border border-[#DFDBD2] text-xs text-[#513D30] font-hand font-bold leading-relaxed">
-              "وراء كل طفل مطمئن، أم واعية وجدت من يصغي لمخاوفها ويدعم خطاها."
-            </div>
+              <div class="overflow-hidden rounded-xs border border-[#E1D9EB] aspect-[3/4]">
+                <picture>
+                  <source srcset="/images/specialist/dhikra-portrait.webp" type="image/webp" />
+                  <img
+                    src="/images/specialist/dhikra-portrait.jpg"
+                    alt={`${siteConfig.specialistName} — ${siteConfig.specialistRole}`}
+                    width="528"
+                    height="723"
+                    class="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </picture>
+              </div>
 
-            <div class="flex justify-center pt-1">
-              <BotanicalDeco variant="olive" class="w-24 h-6 text-[#5B6852]" />
+              <div class="pt-1">
+                <h3 class="text-lg font-bold text-[#332245]">{siteConfig.specialistName}</h3>
+                <p class="text-xs text-[#6D547F] mt-0.5">{siteConfig.specialistRole}</p>
+              </div>
+
+              <div class="flex justify-center pt-0.5">
+                <BotanicalDeco variant="olive" class="w-24 h-6 text-[#437A96]" />
+              </div>
             </div>
           </div>
         </div>

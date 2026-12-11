@@ -6,26 +6,27 @@ import Button from '../ui/Button.astro';
 
 // Fetch all blog posts sorted by publishDate
 const allPosts = await getCollection('blog');
-const posts = allPosts.slice(0, 4); // Show top 4 posts
+allPosts.sort((a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime());
+const posts = allPosts.slice(0, 4);
 
 const typeColors = {
-  'مقال': 'bg-[#D0D3C8] text-[#3E4937]',
-  'نصيحة': 'bg-[#EBE5E0] text-[#553E35]',
-  'فيديو': 'bg-[#BEAB98] text-[#3A2E24]',
+  'مقال': 'bg-[#CFE7F2] text-[#244A5E]',
+  'نصيحة': 'bg-[#F6ECF4] text-[#5C3554]',
+  'فيديو': 'bg-[#DFB8D6] text-[#4B2E4A]',
 };
 ---
 
-<section id="blog-preview" class="py-20 sm:py-24 bg-[#FAF9F6]/80 border-y border-[#BEAB98]/30 relative">
+<section id="blog-preview" class="py-20 sm:py-24 bg-[#FBF9FD]/85 border-y border-[#C78FB9]/35 relative">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6">
       <div class="space-y-3">
-        <SectionBadge text="مقالات وإرشادات" color="taupe" />
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+        <SectionBadge text="مقالات وإرشادات" color="lilac" />
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#332245]">
           من جرعة الوعي
         </h2>
-        <p class="text-sm sm:text-base text-[#5A4537] max-w-xl">
+        <p class="text-sm sm:text-base text-[#452E54] max-w-xl">
           أفكار تربوية ملهمة وحلول عملية تساعدكِ على فهم نفسية طفلكِ والتعامل مع مواقف الحياة اليومية بحكمة وهدوء.
         </p>
       </div>
@@ -33,7 +34,7 @@ const typeColors = {
       <div class="self-start sm:self-auto">
         <Button href="/blog" variant="secondary">
           <span>كل المقالات والنصائح</span>
-          <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+          <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
           </svg>
         </Button>
@@ -43,14 +44,14 @@ const typeColors = {
     <!-- Posts Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {posts.map((post, idx) => {
-        const tapeVariants = ['cream', 'sage', 'taupe', 'cream'] as const;
+        const tapeVariants = ['cream', 'sky', 'lilac', 'cream'] as const;
         const rotations = ['-rotate-1', 'rotate-1', '-rotate-1', 'rotate-1'];
         return (
           <article
             class:list={[
-              'group relative bg-[#EDECE8]/90 p-6 rounded-[3px] border border-[#BEAB98]/60 shadow-paper-sm hover:shadow-paper flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5',
+              'group relative bg-[#F3EFF7]/95 p-6 pt-8 rounded-[3px] border border-[#C78FB9]/60 shadow-paper-sm hover:shadow-paper flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5',
               rotations[idx % 4],
-              'hover:rotate-0'
+              'hover:rotate-0',
             ]}
           >
             <!-- Masking Tape -->
@@ -58,35 +59,45 @@ const typeColors = {
 
             <div>
               <!-- Meta Tags -->
-              <div class="flex items-center justify-between text-xs mb-3.5">
-                <span class:list={['px-2 py-0.5 rounded-xs font-semibold text-[11px]', typeColors[post.data.type]]}>
-                  {post.data.type}
-                </span>
-                <span class="text-[#715E4C]">{post.data.category}</span>
+              <div class="flex items-center justify-between gap-2 text-xs mb-3.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class:list={['px-2 py-0.5 rounded-xs font-semibold text-[11px]', typeColors[post.data.type]]}>
+                    {post.data.type}
+                  </span>
+                  {post.data.videoUrl && (
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs font-semibold text-[10px] bg-[#FBF9FD] text-[#6E518A] border border-[#E1D9EB]">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                      <span>يتضمن فيديو</span>
+                    </span>
+                  )}
+                </div>
+                <span class="text-[#6D547F] shrink-0">{post.data.category}</span>
               </div>
 
               <!-- Title -->
-              <h3 class="text-base sm:text-lg font-bold text-[#36271D] group-hover:text-[#755C4B] transition-colors line-clamp-2 leading-snug mb-2.5">
+              <h3 class="text-base sm:text-lg font-bold text-[#332245] group-hover:text-[#6E518A] transition-colors line-clamp-2 leading-snug mb-2.5">
                 <a href={`/blog/${post.slug}`} class="focus:outline-none">
                   {post.data.title}
                 </a>
               </h3>
 
               <!-- Excerpt -->
-              <p class="text-xs sm:text-sm text-[#5A4537] line-clamp-3 leading-relaxed mb-6">
+              <p class="text-xs sm:text-sm text-[#452E54] line-clamp-3 leading-relaxed mb-6">
                 {post.data.excerpt}
               </p>
             </div>
 
             <!-- Card Bottom: Read Time & Read More -->
-            <div class="pt-3.5 border-t border-[#BEAB98]/40 flex items-center justify-between text-xs text-[#715E4C]">
+            <div class="pt-3.5 border-t border-[#C78FB9]/40 flex items-center justify-between text-xs text-[#6D547F]">
               <span>{post.data.readTime}</span>
               <a
                 href={`/blog/${post.slug}`}
-                class="font-bold text-[#755C4B] group-hover:underline inline-flex items-center gap-1"
+                class="font-bold text-[#6E518A] group-hover:underline inline-flex items-center gap-1"
               >
                 <span>اقرئي المزيد</span>
-                <svg class="w-3.5 h-3.5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                <svg class="w-3.5 h-3.5 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                 </svg>
               </a>

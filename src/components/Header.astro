@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from '../config/site';
 import Button from './ui/Button.astro';
+import SocialLinks from './ui/SocialLinks.astro';
 
 interface Props {
   currentPath?: string;
@@ -13,28 +14,31 @@ const navItems = siteConfig.navigation;
 
 <header
   id="main-header"
-  class="sticky top-0 z-40 w-full transition-all duration-300 bg-[#EDECE8]/95 backdrop-blur-md border-b border-[#D0D3C8]/60 shadow-[0_2px_12px_rgba(117,92,75,0.04)]"
+  class="sticky top-0 z-40 w-full transition-all duration-300 bg-[#F3EFF7]/95 backdrop-blur-md border-b border-[#CFE7F2]/80 shadow-[0_2px_12px_rgba(51,34,69,0.05)]"
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-    
+
     <!-- Logo & Tagline -->
     <a href="/" class="flex items-center gap-3 group focus-visible:outline-none">
-      <!-- Handwritten style notebook tag / logo icon -->
-      <div class="relative w-11 h-11 bg-[#FAF9F6] border border-[#BEAB98] rounded-md shadow-sm flex items-center justify-center transition-transform group-hover:rotate-3">
-        <!-- Masking tape decoration on tiny logo -->
-        <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-2 bg-[#D0D3C8]/90 -rotate-6 rounded-xs"></span>
-        <svg class="w-6 h-6 text-[#755C4B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
-          <path d="M12 7v5l3 3"></path>
-          <path d="M8 3.5c1.2-.5 2.6-.5 4 0"></path>
-        </svg>
+      <div class="relative w-12 h-12 sm:w-14 sm:h-14 bg-[#FBF9FD] p-1 border border-[#E1D9EB] rounded-lg shadow-sm flex items-center justify-center transition-transform group-hover:scale-[1.03] shrink-0">
+        <picture class="w-full h-full flex items-center justify-center">
+          <source srcset="/images/brand/logo-mark.webp" type="image/webp" />
+          <img
+            src="/images/brand/logo-mark.png"
+            alt={`شعار منصة ${siteConfig.name}`}
+            width="56"
+            height="48"
+            class="w-full h-full object-contain"
+            loading="eager"
+          />
+        </picture>
       </div>
 
       <div class="flex flex-col">
-        <span class="text-xl sm:text-2xl font-bold text-[#443529] tracking-tight group-hover:text-[#755C4B] transition-colors">
+        <span class="text-xl sm:text-2xl font-bold font-heading text-[#332245] tracking-tight group-hover:text-[#6E518A] transition-colors">
           {siteConfig.name}
         </span>
-        <span class="text-xs text-[#7A5B50] font-medium tracking-wide">
+        <span class="text-xs text-[#7D4F72] font-medium tracking-wide">
           {siteConfig.tagline}
         </span>
       </div>
@@ -50,13 +54,13 @@ const navItems = siteConfig.navigation;
             class:list={[
               'relative px-3.5 py-2 text-sm font-medium rounded-md transition-all duration-200',
               isActive
-                ? 'text-[#36271D] font-bold bg-[#FAF9F6] shadow-sm border border-[#D0D3C8]'
-                : 'text-[#5A4537] hover:text-[#36271D] hover:bg-[#FAF9F6]/60'
+                ? 'text-[#332245] font-bold bg-[#FBF9FD] shadow-sm border border-[#99C9DF]/70'
+                : 'text-[#553C6E] hover:text-[#332245] hover:bg-[#FBF9FD]/70',
             ]}
           >
             {item.label}
             {isActive && (
-              <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#755C4B] rounded-full"></span>
+              <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#6E518A] rounded-full"></span>
             )}
           </a>
         );
@@ -67,7 +71,7 @@ const navItems = siteConfig.navigation;
     <div class="hidden md:flex items-center gap-3">
       <Button href="/contact#booking" size="sm" variant="primary">
         <span>احجزي استشارتك</span>
-        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <svg class="w-4 h-4 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
         </svg>
       </Button>
@@ -80,12 +84,12 @@ const navItems = siteConfig.navigation;
       aria-label="فتح القائمة الرئيسية"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="md:hidden p-2.5 rounded-md border border-[#BEAB98]/70 bg-[#FAF9F6] text-[#755C4B] hover:bg-[#EDECE8] transition-colors focus-visible:outline-none"
+      class="md:hidden p-2.5 rounded-md border border-[#C78FB9]/70 bg-[#FBF9FD] text-[#6E518A] hover:bg-[#F3EFF7] transition-colors focus-visible:outline-none"
     >
-      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
       </svg>
-      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
       </svg>
     </button>
@@ -94,7 +98,7 @@ const navItems = siteConfig.navigation;
   <!-- Mobile Drawer Menu -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-b border-[#BEAB98]/40 bg-[#FAF9F6] px-4 pt-3 pb-6 shadow-lg transition-all duration-300"
+    class="hidden md:hidden border-b border-[#C78FB9]/40 bg-[#FBF9FD] px-4 pt-3 pb-6 shadow-lg transition-all duration-300"
   >
     <div class="flex flex-col space-y-2">
       {navItems.map((item) => {
@@ -105,25 +109,28 @@ const navItems = siteConfig.navigation;
             class:list={[
               'px-4 py-3 text-base rounded-md font-medium transition-colors flex items-center justify-between',
               isActive
-                ? 'bg-[#EDECE8] text-[#36271D] font-bold border-r-4 border-[#755C4B]'
-                : 'text-[#5A4537] hover:bg-[#EDECE8]/60'
+                ? 'bg-[#F3EFF7] text-[#332245] font-bold border-r-4 border-[#6E518A]'
+                : 'text-[#553C6E] hover:bg-[#F3EFF7]/70',
             ]}
           >
             <span>{item.label}</span>
-            <svg class="w-4 h-4 opacity-50 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <svg class="w-4 h-4 opacity-50 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
           </a>
         );
       })}
 
-      <div class="pt-4 mt-2 border-t border-[#D0D3C8] flex flex-col gap-2.5">
+      <div class="pt-4 mt-2 border-t border-[#E1D9EB] flex flex-col gap-2.5">
         <Button href="/contact#booking" variant="primary" class="w-full">
           <span>احجزي استشارتك</span>
         </Button>
         <Button href={siteConfig.contact.whatsappUrl} target="_blank" variant="whatsapp" class="w-full">
           <span>محادثة واتساب مباشرة</span>
         </Button>
+        <div class="pt-2">
+          <SocialLinks variant="compact" />
+        </div>
       </div>
     </div>
   </div>

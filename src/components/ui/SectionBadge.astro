@@ -1,17 +1,26 @@
 ---
 interface Props {
   text: string;
-  color?: 'sage' | 'taupe' | 'rose' | 'brown';
+  color?: 'sky' | 'lilac' | 'blush' | 'plum' | 'sage' | 'taupe' | 'rose' | 'brown';
   class?: string;
 }
 
-const { text, color = 'sage', class: className = '' } = Astro.props;
+const { text, color = 'sky', class: className = '' } = Astro.props;
+
+const skyStyle = 'bg-[#CFE7F2]/85 text-[#244A5E] border-[#99C9DF]';
+const lilacStyle = 'bg-[#DFB8D6]/70 text-[#4B2E4A] border-[#C78FB9]';
+const blushStyle = 'bg-[#F6ECF4] text-[#5C3554] border-[#CFA3C4]';
+const plumStyle = 'bg-[#6E518A] text-[#FBF9FD] border-[#553C6E]';
 
 const colorStyles = {
-  sage: 'bg-[#D0D3C8]/80 text-[#3E4937] border-[#A8AF9F]',
-  taupe: 'bg-[#BEAB98]/70 text-[#3A2E24] border-[#9B8570]',
-  rose: 'bg-[#EBE5E0] text-[#553E35] border-[#BDABA2]',
-  brown: 'bg-[#755C4B] text-[#FAF9F6] border-[#513D30]',
+  sky: skyStyle,
+  sage: skyStyle,
+  lilac: lilacStyle,
+  taupe: lilacStyle,
+  blush: blushStyle,
+  rose: blushStyle,
+  plum: plumStyle,
+  brown: plumStyle,
 };
 ---
 

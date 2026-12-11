@@ -5,32 +5,32 @@ import BotanicalDeco from '../decorative/BotanicalDeco.astro';
 import { siteConfig } from '../../config/site';
 ---
 
-<section class="relative pt-10 pb-20 sm:pt-14 sm:pb-28 overflow-hidden">
+<section class="relative pt-10 pb-20 sm:pt-14 sm:pb-28 overflow-x-clip">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-      
+
       <!-- Right Column (Text & CTAs in RTL) -->
       <div class="lg:col-span-6 flex flex-col space-y-6 z-20">
-        
+
         <!-- Scrapbook Tape Tag -->
         <div class="relative w-fit">
-          <div class="relative inline-flex items-center gap-2 px-4 py-1.5 bg-[#FAF9F6] border border-[#BEAB98] shadow-xs rounded-sm">
-            <MaskingTape position="top-center" variant="sage" width="w-16" />
-            <span class="w-2 h-2 rounded-full bg-[#5B6852]"></span>
-            <span class="text-xs sm:text-sm font-semibold text-[#513D30]">{siteConfig.tagline}</span>
+          <div class="relative inline-flex items-center gap-2 px-4 py-1.5 bg-[#FBF9FD] border border-[#C78FB9] shadow-xs rounded-sm">
+            <MaskingTape position="top-center" variant="sky" width="w-16" />
+            <span class="w-2 h-2 rounded-full bg-[#437A96]"></span>
+            <span class="text-xs sm:text-sm font-semibold text-[#553C6E]">{siteConfig.tagline}</span>
           </div>
         </div>
 
         <!-- Main Heading -->
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#36271D] leading-[1.3] sm:leading-[1.25]">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#332245] leading-[1.3] sm:leading-[1.25]">
           لأن التربية مش سهلة..
-          <span class="block mt-2 text-[#755C4B] font-hand text-4xl sm:text-5xl lg:text-6xl font-normal">
+          <span class="block mt-2 text-[#6E518A] font-hand text-4xl sm:text-5xl lg:text-6xl font-normal">
             مش لازم تكوني لوحدك.
           </span>
         </h1>
 
         <!-- Supporting Paragraph -->
-        <p class="text-base sm:text-lg text-[#5A4537] leading-relaxed max-w-xl">
+        <p class="text-base sm:text-lg text-[#452E54] leading-relaxed max-w-xl">
           {siteConfig.name} أول منصة يمنية تربوية توعوية، معكِ خطوة بخطوة لأمومة أكثر سعادة وفعالية واستقراراً داخل بيتكِ.
         </p>
 
@@ -38,7 +38,7 @@ import { siteConfig } from '../../config/site';
         <div class="pt-3 flex flex-wrap items-center gap-4">
           <Button href="#need" variant="primary" size="lg">
             <span>ابدئي رحلتك معنا</span>
-            <svg class="w-5 h-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <svg class="w-5 h-5 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
           </Button>
@@ -49,60 +49,70 @@ import { siteConfig } from '../../config/site';
         </div>
 
         <!-- Subtle reassurance badge -->
-        <div class="pt-2 flex items-center gap-3 text-xs sm:text-sm text-[#715E4C]">
-          <div class="w-5 h-5 rounded-full bg-[#D0D3C8] flex items-center justify-center text-[#3E4937] font-bold">✓</div>
+        <div class="pt-2 flex items-center gap-3 text-xs sm:text-sm text-[#6D547F]">
+          <div class="w-5 h-5 rounded-full bg-[#CFE7F2] flex items-center justify-center text-[#244A5E] shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </div>
           <span>مساحة آمنة وخاصة بلا أحكام مسبقة، بإشراف أخصائية تربوية معتمدة</span>
         </div>
       </div>
 
       <!-- Left Column: Rich Paper Collage Composition -->
       <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
-        
-        <!-- Collage Container -->
-        <div class="relative w-full max-w-md sm:max-w-lg">
-          
-          <!-- Background paper card / grid note (tilted layer) -->
-          <div class="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 w-full h-full bg-[#D0D3C8] rounded border border-[#BAC1AF] rotate-2 pattern-grid opacity-75 pointer-events-none" aria-hidden="true"></div>
-          
-          <!-- Taupe accent paper note (bottom left layer) -->
-          <div class="absolute -bottom-5 -left-4 sm:-bottom-8 sm:-left-6 w-48 sm:w-56 h-36 bg-[#BEAB98] rounded border border-[#AA9682] -rotate-3 shadow-md pointer-events-none p-4 flex flex-col justify-end text-xs text-[#3A2E24]" aria-hidden="true">
-            <MaskingTape position="corner-left" variant="cream" width="w-16" />
-            <p class="font-hand text-base font-bold text-[#2A1E15] leading-tight">كل طفل عالم خاص يحتاج لمفتاح المحبة والوعي.</p>
+
+        <!-- Collage Container with breathing room -->
+        <div class="relative w-full max-w-md sm:max-w-lg pt-6 pb-2 px-2 sm:px-4">
+
+          <!-- Botanical Deco branch positioned cleanly at top-right corner clear of all text -->
+          <div class="absolute -top-3 right-0 sm:-top-5 sm:-right-4 pointer-events-none z-20 -rotate-12">
+            <BotanicalDeco variant="branch" class="w-16 h-16 sm:w-20 sm:h-20 text-[#437A96] drop-shadow-sm" />
           </div>
 
-          <!-- Main Center Paper Photo / Illustration with torn paper frame -->
-          <div class="relative bg-[#FAF9F6] p-3 sm:p-4 rounded border border-[#BEAB98]/60 shadow-[0_12px_32px_rgba(78,63,49,0.14)] -rotate-1 transition-transform duration-300 hover:rotate-0">
-            <!-- Masking Tape on top -->
-            <MaskingTape position="top-center" variant="cream" width="w-32" />
-            <MaskingTape position="corner-right" variant="sage" width="w-20" />
+          <!-- Main Framed Card Wrapper -->
+          <div class="relative">
+            <!-- Background paper card / grid note (tilted layer) -->
+            <div class="absolute -top-3 -right-3 sm:-top-5 sm:-right-5 w-full h-full bg-[#CFE7F2] rounded border border-[#99C9DF] rotate-2 pattern-grid opacity-80 pointer-events-none" aria-hidden="true"></div>
 
-            <!-- The Bespoke Editorial Illustration -->
-            <div class="overflow-hidden rounded-sm border border-[#E0DDD6]">
-              <img
-                src="/images/hero-art.jpg"
-                alt="أم عربية مع ابنتها في جو دافئ من التعلم والمحبة"
-                width="600"
-                height="450"
-                class="w-full h-auto object-cover"
-                loading="eager"
-              />
+            <!-- Main Center Paper Photo / Illustration -->
+            <div class="relative bg-[#FBF9FD] p-3 sm:p-4 pt-6 sm:pt-7 rounded border border-[#C78FB9]/60 shadow-[0_12px_32px_rgba(51,34,69,0.14)] -rotate-1 transition-transform duration-300 hover:rotate-0">
+              <!-- Masking Tape on top -->
+              <MaskingTape position="top-center" variant="cream" width="w-32" />
+              <MaskingTape position="corner-left" variant="sky" width="w-20" class="hidden sm:block" />
+
+              <!-- The Bespoke Editorial Illustration -->
+              <div class="overflow-hidden rounded-sm border border-[#E1D9EB]">
+                <img
+                  src="/images/hero-art.jpg"
+                  alt="أم عربية مع ابنتها في جو دافئ من التعلم والمحبة"
+                  width="600"
+                  height="450"
+                  class="w-full h-auto object-cover"
+                  loading="eager"
+                />
+              </div>
+
+              <!-- Mini Caption Paper Tag (completely unobstructed) -->
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                <span class="text-[#6D547F] font-hand font-bold text-base sm:text-lg">
+                  أ. ذكرى علي عثمان — أخصائية تربوية
+                </span>
+                <span class="text-[11px] px-2.5 py-0.5 bg-[#F6ECF4] text-[#5C3554] border border-[#EAD4E5] rounded-xs font-medium">
+                  جلسات واستشارات
+                </span>
+              </div>
             </div>
-
-            <!-- Mini Caption Paper Tag -->
-            <div class="mt-3 flex items-center justify-between px-1">
-              <span class="text-xs text-[#715E4C] font-hand font-bold text-sm sm:text-base">
-                أ. ذكرى علي عثمان — أخصائية تربوية
-              </span>
-              <span class="text-[11px] px-2 py-0.5 bg-[#EBE5E0] text-[#553E35] rounded-xs font-medium">
-                جلسات واستشارات
-              </span>
-            </div>
           </div>
 
-          <!-- Botanical Deco branch overlapping the collage corner -->
-          <div class="absolute -bottom-8 right-2 sm:-bottom-10 sm:right-6 pointer-events-none z-20">
-            <BotanicalDeco variant="branch" class="w-20 h-20 sm:w-24 sm:h-24 text-[#5B6852] drop-shadow-sm" />
+          <!-- Unobstructed Sticky Note below the main card -->
+          <div class="relative z-20 mt-6 sm:mr-auto w-full sm:w-80 bg-[#DFB8D6]/90 rounded-[3px] border border-[#C78FB9] -rotate-1 hover:rotate-0 transition-transform duration-300 shadow-paper-sm px-5 py-4 pt-5">
+            <MaskingTape position="top-center" variant="cream" width="w-20" />
+            <p class="font-hand text-base sm:text-lg font-bold text-[#21152E] leading-relaxed text-center">
+              كل طفل عالم خاص يحتاج لمفتاح المحبة والوعي.
+            </p>
           </div>
+
         </div>
 
       </div>

@@ -6,42 +6,42 @@ import Button from '../ui/Button.astro';
 const programs = [
   {
     id: 1,
-    title: 'صفحة جديدة في التربية',
-    tag: 'البرنامج المميز',
-    tagColor: 'bg-[#D0D3C8] text-[#3E4937]',
-    description: 'برنامج تربوي عملي مكثف يساعدكِ على فهم سلوك طفلكِ بعمق وبناء علاقة يومية أكثر وعياً وهدوءاً وتفاهماً دون استنزاف طاقتكِ.',
+    title: 'طفلي من التشتت إلى التركيز',
+    tag: 'دورة تدريبية',
+    tagColor: 'bg-[#CFE7F2] text-[#244A5E]',
+    description: 'دورة تربوية عملية تساعدكِ على فهم أسباب تشتت الانتباه لدى طفلكِ، وتزودكِ بتمارين يومية وأنشطة ممتعة لتنمية مهارات التركيز والاستيعاب والهدوء الذهني داخل البيت والمدرسة.',
     duration: '4 أسابيع تفاعلية',
     format: 'لقاءات تدريبية + تطبيقات عملية',
-    status: 'التسجيل مفتوح حالياً',
-    statusColor: 'text-[#5B6852] font-bold',
+    status: 'التسجيل مفتوح',
+    statusColor: 'text-[#437A96] font-bold',
     isUpcoming: false,
-    ctaText: 'تفاصيل البرنامج والتسجيل',
-    href: '/contact?subject=برنامج_صفحة_جديدة_في_التربية',
+    ctaText: 'تفاصيل الدورة والتسجيل',
+    href: '/contact?subject=دورة_طفلي_من_التشتت_إلى_التركيز',
   },
   {
     id: 2,
-    title: 'إدارة مشاعر الغضب والانفعال',
-    tag: 'ورشة عمل قادمة',
-    tagColor: 'bg-[#EBE5E0] text-[#553E35]',
-    description: 'دورة تطبيقية تركز على آليات تهدئة الذات للأمهات قبل الانفعال، وكيفية تعليم الطفل مهارة تنظيم مشاعره عند الغضب.',
+    title: 'في بيتي مراهق',
+    tag: 'دورة قادمة',
+    tagColor: 'bg-[#F6ECF4] text-[#5C3554]',
+    description: 'دورة إرشادية متخصصة ترافقكِ لفهم التغيرات النفسية والسلوكية في مرحلة المراهقة، وبناء جسر حوار آمن يجمع بين الاحتواء والاحترام ووضع حدود متزنة دون صدام.',
     duration: 'جلسات تدريبية مركزة',
-    format: 'ورشة مباشرة أونلاين',
-    status: 'يُعلن عن موعدها قريباً',
-    statusColor: 'text-[#715E4C]',
+    format: 'دورة تفاعلية أونلاين',
+    status: 'قيد العمل',
+    statusColor: 'text-[#6D547F] font-semibold',
     isUpcoming: true,
     ctaText: 'سجلي اهتمامكِ للمقاعد الأولى',
-    href: '/contact?subject=ورشة_إدارة_الغضب',
+    href: '/contact?subject=دورة_في_بيتي_مراهق',
   },
   {
     id: 3,
     title: 'الروتين والحدود الذكية في المنزل',
     tag: 'قريباً',
-    tagColor: 'bg-[#FAF9F6] text-[#715E4C] border border-[#DFDBD2]',
+    tagColor: 'bg-[#FBF9FD] text-[#6D547F] border border-[#E1D9EB]',
     description: 'كيف تصنعين روتين يومي متزن بدون صراخ؟ أدوات وجداول عملية تضع أسس واضحة للنوم، الشاشات، والواجبات المدرسية.',
     duration: 'أدوات ونماذج تطبيقية',
     format: 'حقيبة تدريبية مسجلة',
     status: 'قيد التحضير والإعداد',
-    statusColor: 'text-[#715E4C]',
+    statusColor: 'text-[#6D547F]',
     isUpcoming: true,
     ctaText: 'انضمي لقائمة الانتظار',
     href: '/contact?subject=برنامج_الروتين_والحدود',
@@ -49,16 +49,16 @@ const programs = [
 ];
 ---
 
-<section id="programs" class="py-20 sm:py-24 relative">
+<section id="programs" class="py-20 sm:py-24 relative scroll-mt-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+
     <!-- Header -->
     <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-      <SectionBadge text="تعلّم وتطوير" color="sage" />
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#36271D]">
+      <SectionBadge text="تعلّم وتطوير" color="sky" />
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#332245]">
         برامجنا ودوراتنا
       </h2>
-      <p class="text-sm sm:text-base text-[#5A4537]">
+      <p class="text-sm sm:text-base text-[#452E54]">
         رحلات تعليمية مدروسة وخطوات تطبيقية مصممة خصيصاً لمرافقة الأمهات نحو تربية أكثر وعياً وسلاماً.
       </p>
     </div>
@@ -66,12 +66,12 @@ const programs = [
     <!-- Programs Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {programs.map((prog, idx) => {
-        const tapeVariants = ['sage', 'cream', 'taupe'] as const;
+        const tapeVariants = ['sky', 'cream', 'lilac'] as const;
         return (
           <div
             class:list={[
-              'relative bg-[#FAF9F6] p-7 sm:p-8 rounded-[4px] border shadow-paper flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-paper-pinned',
-              prog.isUpcoming ? 'border-[#DFDBD2] opacity-95' : 'border-[#BAC1AF] ring-1 ring-[#D0D3C8]/70'
+              'relative bg-[#FBF9FD] p-7 sm:p-8 pt-8 sm:pt-9 rounded-[4px] border shadow-paper flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-paper-pinned',
+              prog.isUpcoming ? 'border-[#E1D9EB] opacity-95' : 'border-[#99C9DF] ring-1 ring-[#CFE7F2]/80',
             ]}
           >
             <!-- Masking Tape -->
@@ -89,30 +89,30 @@ const programs = [
               </div>
 
               <!-- Title -->
-              <h3 class="text-xl font-bold text-[#36271D] mb-3">
+              <h3 class="text-xl font-bold text-[#332245] mb-3">
                 {prog.title}
               </h3>
 
               <!-- Description -->
-              <p class="text-sm text-[#4E3F31] leading-relaxed mb-6">
+              <p class="text-sm text-[#452E54] leading-relaxed mb-6">
                 {prog.description}
               </p>
 
               <!-- Program Details Meta Note -->
-              <div class="p-3.5 bg-[#F0EFEB] rounded border border-[#DFDBD2] space-y-1.5 text-xs text-[#513D30] mb-6">
+              <div class="p-3.5 bg-[#F6F3FA] rounded border border-[#E1D9EB] space-y-1.5 text-xs text-[#553C6E] mb-6">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-[#755C4B]">المدة:</span>
+                  <span class="font-bold text-[#6E518A]">المدة:</span>
                   <span>{prog.duration}</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-[#755C4B]">النمط:</span>
+                  <span class="font-bold text-[#6E518A]">النمط:</span>
                   <span>{prog.format}</span>
                 </div>
               </div>
             </div>
 
             <!-- CTA -->
-            <div class="pt-4 border-t border-[#DFDBD2]">
+            <div class="pt-4 border-t border-[#E1D9EB]">
               <Button
                 href={prog.href}
                 variant={prog.isUpcoming ? 'secondary' : 'primary'}

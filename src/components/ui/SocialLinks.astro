@@ -1,0 +1,156 @@
+---
+import { siteConfig } from '../../config/site';
+
+interface Props {
+  variant?: 'cards' | 'pills' | 'compact';
+  class?: string;
+}
+
+const { variant = 'pills', class: className = '' } = Astro.props;
+
+const channels = [
+  {
+    id: 'facebook',
+    name: 'فيسبوك',
+    subtitle: 'صفحتنا الرسمية',
+    href: siteConfig.contact.facebookUrl,
+    bgClass: 'bg-[#EBF5FA] hover:bg-[#CFE7F2]/80 border-[#99C9DF] text-[#244A5E]',
+    iconBg: 'bg-[#CFE7F2] text-[#244A5E]',
+  },
+  {
+    id: 'instagram',
+    name: 'إنستغرام',
+    subtitle: '@dakartny',
+    href: siteConfig.contact.instagramUrl,
+    bgClass: 'bg-[#FAF3F8] hover:bg-[#F3E4F0] border-[#DFB8D6] text-[#5C3554]',
+    iconBg: 'bg-[#EAD4E5] text-[#6E518A]',
+  },
+  {
+    id: 'whatsapp-channel',
+    name: 'قناة واتساب',
+    subtitle: 'القناة التوعوية الرسمية',
+    href: siteConfig.contact.whatsappChannelUrl,
+    bgClass: 'bg-[#EEF6F1] hover:bg-[#DDEEE4] border-[#A3CCB5] text-[#244D38]',
+    iconBg: 'bg-[#D7ECE0] text-[#2F6347]',
+  },
+];
+---
+
+{variant === 'cards' && (
+  <div class:list={['grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5', className]}>
+    {channels.map((ch) => (
+      <a
+        href={ch.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[
+          'group flex items-center justify-between gap-3 p-3 rounded border transition-all duration-200 shadow-xs hover:-translate-y-0.5',
+          ch.bgClass,
+        ]}
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <span class:list={['w-9 h-9 rounded-md flex items-center justify-center shrink-0', ch.iconBg]}>
+            {ch.id === 'facebook' && (
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+              </svg>
+            )}
+            {ch.id === 'instagram' && (
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            )}
+            {ch.id === 'whatsapp-channel' && (
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11l18-5v12L3 13v-2z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+            )}
+          </span>
+          <div class="min-w-0">
+            <span class="block text-sm font-bold leading-tight">{ch.name}</span>
+            <span class="block text-[11px] opacity-80 truncate">{ch.subtitle}</span>
+          </div>
+        </div>
+        <svg class="w-4 h-4 shrink-0 rotate-180 opacity-60 group-hover:-translate-x-1 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    ))}
+  </div>
+)}
+
+{variant === 'pills' && (
+  <div class:list={['flex flex-wrap items-center gap-2', className]}>
+    {channels.map((ch) => (
+      <a
+        href={ch.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[
+          'inline-flex items-center gap-2 px-3 py-2 rounded border text-xs font-semibold transition-all duration-200 shadow-xs hover:-translate-y-0.5',
+          ch.bgClass,
+        ]}
+      >
+        {ch.id === 'facebook' && (
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+          </svg>
+        )}
+        {ch.id === 'instagram' && (
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        )}
+        {ch.id === 'whatsapp-channel' && (
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11l18-5v12L3 13v-2z"></path>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+          </svg>
+        )}
+        <span>{ch.name}</span>
+      </a>
+    ))}
+  </div>
+)}
+
+{variant === 'compact' && (
+  <div class:list={['flex items-center justify-center gap-3', className]}>
+    {channels.map((ch) => (
+      <a
+        href={ch.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={ch.name}
+        title={ch.name}
+        class:list={[
+          'w-9 h-9 rounded-md border flex items-center justify-center transition-colors',
+          ch.bgClass,
+        ]}
+      >
+        {ch.id === 'facebook' && (
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+          </svg>
+        )}
+        {ch.id === 'instagram' && (
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        )}
+        {ch.id === 'whatsapp-channel' && (
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11l18-5v12L3 13v-2z"></path>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+          </svg>
+        )}
+      </a>
+    ))}
+  </div>
+)}

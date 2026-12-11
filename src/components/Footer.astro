@@ -1,39 +1,50 @@
 ---
 import { siteConfig } from '../config/site';
 import BotanicalDeco from './decorative/BotanicalDeco.astro';
+import SocialLinks from './ui/SocialLinks.astro';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="relative mt-20 pt-16 pb-12 bg-[#E5E2DC] border-t-2 border-dashed border-[#BEAB98]/60 overflow-hidden">
+<footer class="relative mt-20 pt-16 pb-12 bg-[#ECE6F2] border-t-2 border-dashed border-[#C78FB9]/60 overflow-hidden">
   <!-- Subtle top masking tape aesthetic -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-5 bg-[#FAF9F6]/80 -rotate-1 border-x border-[#BEAB98]/40 shadow-xs" aria-hidden="true"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-5 bg-[#FBF9FD]/85 -rotate-1 border-x border-[#C78FB9]/45 shadow-xs" aria-hidden="true"></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#BEAB98]/40">
-      
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#C78FB9]/40">
+
       <!-- Column 1: Brand & Philosophy (5 cols) -->
       <div class="md:col-span-5 flex flex-col space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-[#FAF9F6] border border-[#BEAB98] rounded flex items-center justify-center shadow-xs">
-            <span class="text-lg font-bold text-[#755C4B]">ذ</span>
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 bg-[#FBF9FD] border border-[#E1D9EB] rounded-lg p-1 flex items-center justify-center shadow-xs shrink-0">
+            <picture class="w-full h-full flex items-center justify-center">
+              <source srcset="/images/brand/logo-mark.webp" type="image/webp" />
+              <img
+                src="/images/brand/logo-mark.png"
+                alt={`شعار منصة ${siteConfig.name}`}
+                width="48"
+                height="42"
+                class="w-full h-full object-contain"
+                loading="lazy"
+              />
+            </picture>
           </div>
           <div>
-            <span class="text-xl font-bold text-[#443529] block">{siteConfig.name}</span>
-            <span class="text-xs text-[#715E4C]">{siteConfig.tagline}</span>
+            <span class="text-xl font-bold font-heading text-[#332245] block">{siteConfig.name}</span>
+            <span class="text-xs text-[#6D547F]">{siteConfig.tagline}</span>
           </div>
         </div>
-        <p class="text-sm text-[#5A4537] leading-relaxed max-w-sm">
+        <p class="text-sm text-[#452E54] leading-relaxed max-w-sm">
           أول منصة يمنية تربوية توعوية متخصصة للأمهات والمربين، نرافقكِ بخبرة ودفء لبناء بيئة أسرية هادئة وسعيدة ومطمئنة.
         </p>
         <div class="pt-2">
-          <BotanicalDeco variant="olive" class="w-24 h-6 text-[#5B6852] opacity-75" />
+          <BotanicalDeco variant="olive" class="w-24 h-6 text-[#437A96] opacity-80" />
         </div>
       </div>
 
       <!-- Column 2: Quick Links (3 cols) -->
       <div class="md:col-span-3 flex flex-col space-y-3">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-[#3E3026] border-b border-[#BEAB98]/50 pb-2 w-fit">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[#332245] border-b border-[#C78FB9]/55 pb-2 w-fit">
           أقسام المنصة
         </h3>
         <ul class="space-y-2 text-sm">
@@ -41,7 +52,7 @@ const currentYear = new Date().getFullYear();
             <li>
               <a
                 href={item.href}
-                class="text-[#5A4537] hover:text-[#261B14] hover:underline transition-colors inline-block"
+                class="text-[#553C6E] hover:text-[#21152E] hover:underline transition-colors inline-block"
               >
                 {item.label}
               </a>
@@ -50,7 +61,7 @@ const currentYear = new Date().getFullYear();
           <li>
             <a
               href="/contact#booking"
-              class="text-[#755C4B] font-semibold hover:underline inline-block"
+              class="text-[#6E518A] font-semibold hover:underline inline-block"
             >
               حجز موعد استشارة
             </a>
@@ -60,46 +71,80 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 3: Direct Connect & Support (4 cols) -->
       <div class="md:col-span-4 flex flex-col space-y-4">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-[#3E3026] border-b border-[#BEAB98]/50 pb-2 w-fit">
-          تواصلي المباشر
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[#332245] border-b border-[#C78FB9]/55 pb-2 w-fit">
+          تواصل مباشر
         </h3>
-        <p class="text-sm text-[#5A4537]">
+        <p class="text-sm text-[#452E54]">
           يسعدنا تواصلكِ والإجابة على أي استفسار حول الاستشارات والبرامج التربوية:
         </p>
-        
-        <div class="space-y-2.5">
-          <!-- WhatsApp Link -->
-          <a
-            href={siteConfig.contact.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-3 px-4 py-2.5 rounded bg-[#FAF9F6] border border-[#BAC1AF] text-[#3E4937] hover:bg-[#D0D3C8]/40 transition-colors shadow-xs text-sm font-medium w-full sm:w-auto"
-          >
-            <!-- WhatsApp SVG Icon -->
-            <svg class="w-5 h-5 text-[#4E6E4E]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-            </svg>
-            <div class="flex flex-col text-right">
-              <span class="text-xs text-[#7A5B50]">واتساب المباشر</span>
-              <span class="font-bold text-[#261B14] dir-ltr text-right" dir="ltr">{siteConfig.contact.whatsappNumber}</span>
+
+        <div class="space-y-3">
+          <!-- WhatsApp & Mobile Card -->
+          <div class="p-3 rounded bg-[#FBF9FD] border border-[#99C9DF] shadow-xs space-y-2">
+            <a
+              href={siteConfig.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 text-[#244A5E] hover:text-[#6E518A] transition-colors text-sm font-medium"
+            >
+              <svg class="w-5 h-5 text-[#3D7A5A] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
+              <div class="flex flex-col text-right min-w-0">
+                <span class="text-[11px] text-[#7D4F72] font-semibold">واتساب وموبايل (قسم الاستشارات)</span>
+                <span class="font-bold text-[#21152E] text-sm" dir="ltr">{siteConfig.contact.whatsappNumber}</span>
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-1.5 border-t border-[#E1D9EB] text-[11px]">
+              <a
+                href={siteConfig.contact.phoneUrl}
+                class="inline-flex items-center gap-1.5 text-[#437A96] hover:text-[#244A5E] font-semibold hover:underline"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span>اتصال هاتفي مباشر</span>
+              </a>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                class="inline-flex items-center gap-1 text-[#6E518A] hover:underline font-medium"
+                title={siteConfig.contact.email}
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>البريد</span>
+              </a>
             </div>
+          </div>
+
+          <!-- Email direct row -->
+          <a
+            href={`mailto:${siteConfig.contact.email}`}
+            class="flex items-center gap-2.5 px-3 py-2 rounded bg-[#FBF9FD]/85 border border-[#E1D9EB] text-xs text-[#553C6E] hover:border-[#C78FB9] hover:text-[#332245] transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#6E518A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="font-medium truncate" dir="ltr">{siteConfig.contact.email}</span>
           </a>
 
-          <!-- Social status notice -->
-          <div class="p-3 bg-[#FAF9F6]/70 border border-dashed border-[#BEAB98]/70 rounded text-xs text-[#715E4C]">
-            <p>حسابات التواصل الاجتماعي (انستغرام وفيسبوك) قيد الإطلاق قريباً لمزيد من المحتوى التربوي.</p>
+          <!-- Social Channels -->
+          <div class="space-y-2 pt-1">
+            <span class="block text-xs font-bold text-[#332245]">تابعينا عبر المنصات الرسمية:</span>
+            <SocialLinks variant="pills" />
           </div>
         </div>
       </div>
     </div>
 
     <!-- Bottom Copyright -->
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#715E4C]">
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6D547F]">
       <p>
         جميع الحقوق محفوظة © {currentYear} لمنصة <strong>{siteConfig.name}</strong>
       </p>
-      <p class="text-[#7A5B50]">
-        Powered by <a href="https://digitaleyes.online" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#513D30] hover:underline">DigitalEYEs</a> for AI Systems and Automation.
+      <p class="text-[#7D4F72]">
+        Powered by <a href="https://digitaleyes.online" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#553C6E] hover:underline">DigitalEYEs</a> for AI Systems and Automation.
       </p>
     </div>
   </div>

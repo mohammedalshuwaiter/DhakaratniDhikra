@@ -1,0 +1,86 @@
+---
+import MaskingTape from '../decorative/MaskingTape.astro';
+
+interface Props {
+  videoUrl: string;
+  title: string;
+}
+
+const { videoUrl, title } = Astro.props;
+
+const match = videoUrl.match(/\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
+const reelId = match?.[1] || '';
+const canonicalEmbedUrl = reelId
+  ? `https://www.instagram.com/reel/${reelId}/?utm_source=ig_embed&utm_campaign=loading`
+  : videoUrl;
+---
+
+<aside
+  aria-label={`فيديو توعوي: ${title}`}
+  class="relative my-8 bg-[#F6F3FA] p-5 sm:p-7 pt-9 rounded-[4px] border border-[#C78FB9]/60 shadow-paper-sm"
+>
+  <MaskingTape position="top-center" variant="sky" width="w-24" />
+
+  <!-- Header Strip -->
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E1D9EB]">
+    <div class="flex items-center gap-2.5 text-[#332245]">
+      <span class="w-8 h-8 rounded-full bg-[#CFE7F2] text-[#244A5E] flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+      </span>
+      <span class="text-sm sm:text-base font-bold">شاهدي الفيديو التوعوي المرافق للمقال</span>
+    </div>
+    <span class="text-xs px-2.5 py-1 rounded-xs bg-[#FAF3F8] text-[#5C3554] border border-[#DFB8D6] font-semibold">
+      فيديو قصير — إنستغرام
+    </span>
+  </div>
+
+  <!-- Centered Responsive Instagram Embed -->
+  <div class="w-full max-w-[440px] mx-auto overflow-hidden rounded bg-white border border-[#E1D9EB] shadow-xs">
+    <blockquote
+      class="instagram-media"
+      data-instgrm-permalink={canonicalEmbedUrl}
+      data-instgrm-version="14"
+      style="background:#FFFFFF; border:0; border-radius:4px; box-shadow:none; margin:0 auto; max-width:440px; min-width:0; padding:0; width:100%;"
+    >
+      <div class="p-6 text-center space-y-3 bg-[#FBF9FD]">
+        <p class="text-sm font-semibold text-[#332245]">جارِ تحميل مشغّل الفيديو...</p>
+        <a
+          href={videoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#6E518A] text-[#FBF9FD] text-xs font-semibold hover:bg-[#553C6E] transition-colors"
+        >
+          <span>مشاهدة الفيديو على إنستغرام</span>
+        </a>
+      </div>
+    </blockquote>
+  </div>
+
+  <!-- Direct App Fallback Link -->
+  <div class="mt-4 text-center">
+    <a
+      href={videoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#6E518A] hover:text-[#332245] hover:underline transition-colors"
+    >
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span>مشاهدة الفيديو مباشرة في تطبيق إنستغرام</span>
+    </a>
+  </div>
+</aside>
+
+<script is:inline async src="https://www.instagram.com/embed.js"></script>
+<script is:inline>
+  window.addEventListener('load', function () {
+    if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
+      window.instgrm.Embeds.process();
+    }
+  });
+</script>
